@@ -10,6 +10,8 @@ const parse = (iso) => {
 const show = (d) => d.toISOString().slice(0, 10);
 
 export class Desk {
+  static HOLIDAYS = "Working days leave out weekends. We do not take out public holidays.";
+
   constructor(book) {
     this.book = book;
     this.docs = new Map(book.documents.map((d) => [d.id, d]));
@@ -41,6 +43,14 @@ export class Desk {
       document: doc.title, issuer: doc.issuer, date: doc.date, link: `${doc.url}#page=${rule.page}`,
       ...(doc.note ? { note: doc.note } : {}),
     };
+  }
+
+  /** The case as the agents see it. The names say which words are the rule and which are ours. */
+  static forAgents(file) {
+    if (!file.ok) return file;
+    const rename = ({ plain, quote, id, link, ...rest }) => ({ exactRuleWords: quote, ourSummaryNotAQuote: plain, ...rest });
+    const { rights, nextSteps, warnings, ...rest } = file;
+    return { ...rest, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
   }
 
   /** Add a rule's time limit to a date. Weekends are skipped for working days; holidays are not known. */
@@ -85,7 +95,7 @@ export class Desk {
       else warnings.push("This state is not on our list of states with their own electricity regulator. The list was reported in August 2026 and may have grown.");
     }
     if (problem.gap) warnings.push(problem.gap);
-    if (deadlines.some((d) => d.limit.includes("working days"))) warnings.push("Working days leave out weekends. We do not take out public holidays.");
+    if (deadlines.some((d) => d.limit.includes("working days"))) warnings.push(Desk.HOLIDAYS);
     return {
       ok: true, today, problem: { id: problem.id, title: problem.title, sector: problem.sector },
       state: state.trim(), incidentDate, complaintDate,
@@ -115,6 +125,13 @@ export class Desk {
     out.push("", "Please correct this and send me your written answer with a complaint number.",
       "", "Name: [your name]", "Phone: [your phone number]", "Account or meter number: [add it yourself before you send this]");
     return out.join("\n");
+  }
+
+  /** The desk's own warnings, which an agent may repeat. Our plain summaries are left out on purpose: in quotation marks they would look like the rule itself. */
+  isOwnNote(text) {
+    const wanted = tidy(text).replace(/\.$/, "");
+    const notes = [Desk.HOLIDAYS, ...this.book.problems.flatMap((p) => [p.gap || "", p.title]), ...this.book.documents.map((d) => d.note || "")];
+    return notes.some((note) => tidy(note).includes(wanted));
   }
 
   /** Say whether a piece of text is word for word in the rulebook, and where. */

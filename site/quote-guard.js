@@ -17,7 +17,8 @@ export class QuoteGuard {
 
   static mark(message, desk) {
     const copy = message.cloneNode(true); copy.querySelectorAll(".quote-check").forEach((n) => n.remove());
-    const found = new Set(QuoteGuard.quotes(copy.textContent));
+    if (/^\s*⚠/.test(copy.textContent)) return; // The page's own error message, not an answer.
+    const found = new Set(QuoteGuard.quotes(copy.textContent).filter((q) => !desk.isOwnNote(q)));
     copy.querySelectorAll("blockquote").forEach((b) => { const t = b.textContent.trim().replace(/^[“"]|[”"]$/g, ""); if (t.length >= 20 && !QuoteGuard.quotes(b.textContent).length) found.add(t); });
     const key = [...found].join("|");
     if (message.dataset.checked === key) return;
@@ -25,8 +26,9 @@ export class QuoteGuard {
     if (!found.size) return;
     const bad = [...found].filter((q) => !desk.checkQuote(q).found);
     const note = document.createElement("p"); note.className = `quote-check ${bad.length ? "bad" : "good"}`;
-    note.textContent = bad.length ? `Do not rely on this: ${bad.length} of ${found.size} quotes are not word for word in the official rules.`
+    note.textContent = bad.length ? "Not word for word in the official rules, so do not rely on it:"
       : `${found.size === 1 ? "The quote is" : `All ${found.size} quotes are`} word for word in the official rules.`;
+    for (const quote of bad) { const line = document.createElement("span"); line.className = "bad-quote"; line.textContent = quote; note.append(line); }
     message.append(note);
   }
 }

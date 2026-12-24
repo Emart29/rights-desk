@@ -17,3 +17,4 @@ blockquote{margin:0 0 12px;font-family:Georgia,"Noto Serif",serif;font-size:1.05
 .quote-check{margin:10px 0 0;padding:6px 10px;border-radius:6px;font-size:.9rem;font-weight:650}.quote-check.good{background:#e0f2e8;color:var(--ok)}.quote-check.bad{background:#fde7e5;color:var(--late)}
 @media(max-width:800px){.desk{grid-template-columns:minmax(0,1fr)}.dates{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.bad-quote{display:block;font-weight:400;margin-top:4px}

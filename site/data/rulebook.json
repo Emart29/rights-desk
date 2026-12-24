@@ -199,6 +199,21 @@
    }
   },
   {
+   "id": "bank-app-time",
+   "doc": "cbn-cpr-2019",
+   "clause": "Annexure D",
+   "page": 38,
+   "plain": "Mobile banking problems: 3 working days for a first review, 2 for a second.",
+   "quote": [
+    "Mobile Banking Issues J007 3 2"
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
    "id": "bank-second-review",
    "doc": "cbn-cpr-2019",
    "clause": "6.3.13",
@@ -248,7 +263,10 @@
    "page": 12,
    "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
    "quote": [
-    "a Distribution Company may disconnect a customer's electricity supply without notice on the following grounds"
+    "a Distribution Company may disconnect a customer's electricity supply without notice on the following grounds",
+    "Where the customer is connected to the Distribution Company’s network in an unauthorised manner.",
+    "Where the customer’s connection is considered to be dangerous to the integrity of the network",
+    "Where the Distribution Company is not granted access to read a meter that is located within the customer's premises."
    ]
   },
   {
@@ -259,6 +277,17 @@
    "plain": "When they cut your supply, they must leave a written notice.",
    "quote": [
     "the Distribution Company shall leave a written notice of disconnection"
+   ]
+  },
+  {
+   "id": "light-paid",
+   "doc": "nerc-cpr-2023",
+   "clause": "25(1)(a)",
+   "page": 13,
+   "plain": "They must not cut you off for non-payment if you have paid the bill.",
+   "quote": [
+    "A Distribution Company shall not disconnect a customer's supply of electricity for non-payment where",
+    "the customer has paid the amount billed."
    ]
   },
   {
@@ -474,6 +503,24 @@
    ]
   },
   {
+   "id": "airtime-app",
+   "sector": "bank",
+   "title": "Airtime or data bought from my bank app failed but I was debited",
+   "rules": [
+    "bank-refund",
+    "bank-app-time"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "complaint date"
+   ],
+   "gap": "A joint Central Bank and NCC plan for refunds within 30 seconds was published as a draft in 2026. We found no final version, so we do not quote it as a rule."
+  },
+  {
    "id": "transfer",
    "sector": "bank",
    "title": "Transfer left my account but did not arrive",
@@ -531,12 +578,13 @@
    "sector": "electricity",
    "title": "They cut my light",
    "rules": [
+    "light-paid",
     "light-notice",
     "light-written",
-    "light-no-notice",
-    "light-dispute",
     "light-compensation",
-    "light-reconnect"
+    "light-reconnect",
+    "light-dispute",
+    "light-no-notice"
    ],
    "next": [
     "light-forum",
@@ -599,7 +647,7 @@
   {
    "id": "tel-recharge",
    "sector": "telecom",
-   "title": "I recharged but the airtime did not show",
+   "title": "I loaded a recharge card but the airtime did not show",
    "rules": [
     "tel-recharge"
    ],
