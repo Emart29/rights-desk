@@ -1,0 +1,44 @@
+Form 2
+
+Monthly Complaints Reports *
+
+Month & Year
+
+Monthly report on complaints received
+
+SUNCVULE 9
+
+a Hn 1
+
+Remarks (
+Comp including
+laints No of Complaint No of complaints pending at the end of the month (by category of | reasons for
+poe complaint | Time duration for resolving s under Complaints complaint): redhessal of
+Distribution Fated . $ received | complaint during the month column C {| under column D
+Company Name Sub-division office of during the | ( that are that are resolved complaints)
+mont month Maximunv/Average/Minimum) | resolved (No)
+h (No) (No) More tha . 3-6months | 19 Fore Total
+(No)
+A B c D E F G H J K L M N
+1
+2
+3
+4
+5
+6
+7
+8
+* Form 2 to be used by both the forum and the Distribution
+Company
+Category of complaint:
+(1) Interruption
+(2) Voltage
+(3) Load Shedding
+(4) Meter
+(5) Billing
+
+(8) Disconnection
+(7) Delay in new Connection
+(8) Others
+
+39

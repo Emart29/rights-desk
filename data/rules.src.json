@@ -1,0 +1,639 @@
+{
+ "checked": "2026-12-24",
+ "documents": [
+  {
+   "id": "cbn-atm-2026",
+   "issuer": "Central Bank of Nigeria",
+   "title": "Guidelines on the Operations of Automated Teller Machines in Nigeria",
+   "date": "March 2026",
+   "file": "cbn-atm-2026.pdf",
+   "url": "https://www.cbn.gov.ng/Out/2026/CCD/ATM%20Guidelines.pdf",
+   "sha256": "ec3c0a958582009c36af4442c66ede63c2b5371270ee832dcb4cd138c8a98457"
+  },
+  {
+   "id": "cbn-cpr-2019",
+   "issuer": "Central Bank of Nigeria",
+   "title": "Consumer Protection Regulations",
+   "date": "2019",
+   "file": "cbn-cpr-2019.pdf",
+   "url": "https://www.cbn.gov.ng/out/2019/ccd/cbn%20consumer%20protection%20regulations.pdf",
+   "note": "A revised version was published as a draft in 2024. We found no final version when we last checked.",
+   "sha256": "e6e9c2d4fe840ccd253621f20f17ac8669f5f74a94d91044ff73f09f332a8c3f"
+  },
+  {
+   "id": "cbn-epay-2020",
+   "issuer": "Central Bank of Nigeria",
+   "title": "Guidelines on Operations of Electronic Payment Channels in Nigeria",
+   "date": "2020",
+   "file": "cbn-epay-2020.pdf",
+   "url": "https://www.cbn.gov.ng/out/2020/ccd/reviewed%20and%20approved%20guidelines%20on%20operations%20of%20electronic%20payment%20channels%20in%20nigeria%202020.pdf",
+   "note": "Its cash machine section was replaced in March 2026. We use only the card terminal and web part.",
+   "sha256": "84bf19e9465684d02f6c838310ded4a2214a6b031f2c5ffd6a6500c3fcfab298"
+  },
+  {
+   "id": "cbn-nip-2018",
+   "issuer": "Central Bank of Nigeria",
+   "title": "Regulation on Instant (Inter-Bank) Electronic Funds Transfer Services in Nigeria",
+   "date": "July 2018",
+   "file": "cbn-nip-2018.pdf",
+   "url": "https://www.cbn.gov.ng/out/2018/bpsd/regulation%20on%20instant%20payment.pdf",
+   "sha256": "91facc19fb31259fa070a01fdc5c741aacd009f898e399f10862c03df871b364"
+  },
+  {
+   "id": "nerc-cpr-2023",
+   "issuer": "Nigerian Electricity Regulatory Commission",
+   "title": "Customer Protection Regulations 2023 (NERC-R-001-2023)",
+   "date": "2023",
+   "file": "nerc-cpr-2023.pdf",
+   "scanned": true,
+   "ocr": "nerc-cpr-2023-ocr",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf",
+   "note": "States with their own electricity regulator may apply their own rules.",
+   "sha256": "6c670d80b9b1d67fa98f3fa8d5ca34833aef760eec138f131c90f8a5f9beb191"
+  },
+  {
+   "id": "ncc-qos-2026",
+   "issuer": "Nigerian Communications Commission",
+   "title": "Quality of Service Business Rules",
+   "date": "August 2026",
+   "file": "ncc-qos-2026.pdf",
+   "url": "https://www.ncc.gov.ng/sites/default/files/2026-08/Quality-of-Service-Business-Rules-2026.pdf",
+   "sha256": "5b8613c121ee1e640106d1505ea5ab6ad042321c7b5c71866c5000aa5dfd7953"
+  }
+ ],
+ "rules": [
+  {
+   "id": "atm-own-bank",
+   "doc": "cbn-atm-2026",
+   "clause": "11(a)",
+   "page": 8,
+   "plain": "Your own bank's cash machine: the money should come back at once, or within 24 hours if that fails.",
+   "quote": [
+    "Failed on-us ATM transactions reversal shall be instant.",
+    "the timeline for manual reversal shall not exceed 24 hours."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "incident"
+   }
+  },
+  {
+   "id": "atm-other-bank",
+   "doc": "cbn-atm-2026",
+   "clause": "11(b)",
+   "page": 9,
+   "plain": "Another bank's cash machine: the refund should take no more than 48 hours.",
+   "quote": [
+    "The timeline for refunds on failed not-on-us ATM transactions shall not exceed 48 hours"
+   ],
+   "deadline": {
+    "amount": 48,
+    "unit": "hours",
+    "start": "incident"
+   }
+  },
+  {
+   "id": "pos-web",
+   "doc": "cbn-epay-2020",
+   "clause": "4.9(3)",
+   "page": 44,
+   "plain": "A failed card terminal or web payment should be refunded within 48 hours.",
+   "quote": [
+    "Refunds on disputed/failed POS/Web transactions shall be treated within 48 hours."
+   ],
+   "deadline": {
+    "amount": 48,
+    "unit": "hours",
+    "start": "incident"
+   }
+  },
+  {
+   "id": "transfer-returned",
+   "doc": "cbn-nip-2018",
+   "clause": "5.2(8)",
+   "page": 7,
+   "plain": "If the other bank returns a failed transfer, your bank should refund you within 10 minutes.",
+   "quote": [
+    "Refund into customer’s account full proceeds of failed transactions returned by the Receiving Entity within 10minutes;"
+   ]
+  },
+  {
+   "id": "transfer-pending",
+   "doc": "cbn-nip-2018",
+   "clause": "5.3(4)",
+   "page": 8,
+   "plain": "If the other bank cannot credit the money straight away, it has no more than 24 hours after the problem is fixed.",
+   "quote": [
+    "pending credits will be applied as soon as the issue is resolved but not exceeding 24 hours;"
+   ]
+  },
+  {
+   "id": "transfer-dispute",
+   "doc": "cbn-nip-2018",
+   "clause": "10.1.2",
+   "page": 10,
+   "plain": "Disputes about instant transfers should be settled within 3 working days.",
+   "quote": [
+    "All Instant EFT disputes shall be resolved within 3-working days."
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "bank-ack",
+   "doc": "cbn-cpr-2019",
+   "clause": "6.2.2",
+   "page": 22,
+   "plain": "The bank must give you a complaint number within 24 hours.",
+   "quote": [
+    "Generate a unique identification number and acknowledge complaints within 24 hours of lodgment"
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "bank-refund",
+   "doc": "cbn-cpr-2019",
+   "clause": "6.3.7",
+   "page": 23,
+   "plain": "The bank must refund wrong charges and unauthorised debits, with interest.",
+   "quote": [
+    "Refund identified excess charges, non-payment or under-payment of interest on deposits, unauthorized debits, etc. along with interest"
+   ]
+  },
+  {
+   "id": "bank-fraud-time",
+   "doc": "cbn-cpr-2019",
+   "clause": "Annexure D",
+   "page": 36,
+   "plain": "Internet banking fraud: 3 working days for a first review, 2 for a second.",
+   "quote": [
+    "Internet Banking Fraud D004 3 2"
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "bank-charges-time",
+   "doc": "cbn-cpr-2019",
+   "clause": "Annexure D",
+   "page": 36,
+   "plain": "Excess charges: 30 working days for a first review, 15 for a second.",
+   "quote": [
+    "Excess Fees and charges E001 30 15"
+   ],
+   "deadline": {
+    "amount": 30,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "bank-second-review",
+   "doc": "cbn-cpr-2019",
+   "clause": "6.3.13",
+   "page": 24,
+   "plain": "If you disagree with the bank's answer, ask in writing for a second review within 30 days.",
+   "quote": [
+    "the complainant shall, within 30 days from the date of the receipt of the SRC, request in writing for a 2nd level review."
+   ]
+  },
+  {
+   "id": "bank-to-cbn",
+   "doc": "cbn-cpr-2019",
+   "clause": "6.4.1",
+   "page": 25,
+   "plain": "You can go to the Central Bank after the bank's own process ends, or if it does not acknowledge you within 3 days.",
+   "quote": [
+    "If the complainant has exhausted the Institution’s Internal Dispute Resolution (IDR) process.",
+    "If an Institution fails to acknowledge the complaint within 3 days.",
+    "Within 90 days from the date of the receipt of a decision from an Institution."
+   ]
+  },
+  {
+   "id": "bank-penalty",
+   "doc": "cbn-cpr-2019",
+   "clause": "7.1",
+   "page": 26,
+   "plain": "A bank that misses the deadline can be fined N500,000 per complaint per week.",
+   "quote": [
+    "A penalty of N500,000.00 per complaint per week while the infraction subsists."
+   ]
+  },
+  {
+   "id": "light-notice",
+   "doc": "nerc-cpr-2023",
+   "clause": "20(2)(b)-(c)",
+   "page": 12,
+   "plain": "You get at least 10 days to pay, then at least 2 working days before they can cut you off.",
+   "quote": [
+    "The payment date must be at least 10 days from the date of the delivery of the bill to the customer.",
+    "disconnection for nonpayment is not less than 2 working days after the payment date."
+   ]
+  },
+  {
+   "id": "light-no-notice",
+   "doc": "nerc-cpr-2023",
+   "clause": "21(1)",
+   "page": 12,
+   "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
+   "quote": [
+    "a Distribution Company may disconnect a customer's electricity supply without notice on the following grounds"
+   ]
+  },
+  {
+   "id": "light-written",
+   "doc": "nerc-cpr-2023",
+   "clause": "24(1)",
+   "page": 13,
+   "plain": "When they cut your supply, they must leave a written notice.",
+   "quote": [
+    "the Distribution Company shall leave a written notice of disconnection"
+   ]
+  },
+  {
+   "id": "light-dispute",
+   "doc": "nerc-cpr-2023",
+   "clause": "25(1)(c)",
+   "page": 13,
+   "plain": "They must not cut you off over a bill you have formally complained about while the complaint is open.",
+   "quote": [
+    "the customer has filed a complaint on the unpaid bill in accordance with the Commission’s customer complaints procedure and the complaint remains unresolved."
+   ]
+  },
+  {
+   "id": "light-compensation",
+   "doc": "nerc-cpr-2023",
+   "clause": "26(2)",
+   "page": 13,
+   "plain": "Wrongly cut off: you are owed energy credits for each day, based on your average daily use.",
+   "quote": [
+    "Customers shall be compensated with energy credits, that are equivalent to their average daily consumption computed on the basis of their consumption or bills for the last 3 months, for each day the wrongful disconnection lasts."
+   ]
+  },
+  {
+   "id": "light-reconnect",
+   "doc": "nerc-cpr-2023",
+   "clause": "60",
+   "page": 30,
+   "plain": "Once you have paid or agreed a payment plan, they must reconnect you within 24 hours of your request.",
+   "quote": [
+    "the customer shall be reconnected within twenty-four hours of his request for reconnection."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request"
+   }
+  },
+  {
+   "id": "bill-estimated",
+   "doc": "nerc-cpr-2023",
+   "clause": "35",
+   "page": 17,
+   "plain": "With no meter, the estimate must follow a method the regulator approved.",
+   "quote": [
+    "Customer on an estimated energy consumption which shall be calculated in accordance with a method approved by the Commission."
+   ]
+  },
+  {
+   "id": "bill-refund-unmetered",
+   "doc": "nerc-cpr-2023",
+   "clause": "42",
+   "page": 20,
+   "plain": "If they did not follow the approved method, they must refund the extra at the next bill.",
+   "quote": [
+    "Distribution Company shall refund the excess charges to the customer at the next billing cycle."
+   ]
+  },
+  {
+   "id": "bill-review",
+   "doc": "nerc-cpr-2023",
+   "clause": "36(1)",
+   "page": 17,
+   "plain": "They must review your bill if you ask.",
+   "quote": [
+    "A Distribution Company shall review a customer's bill when requested to do so by a customer."
+   ]
+  },
+  {
+   "id": "bill-overcharge",
+   "doc": "nerc-cpr-2023",
+   "clause": "36(7)",
+   "page": 17,
+   "plain": "If they overcharged you, they must tell you in writing and credit your next bill.",
+   "quote": [
+    "it shall repay the amount by crediting the exact amount overcharged to the customer's next bill."
+   ]
+  },
+  {
+   "id": "meter-test",
+   "doc": "nerc-cpr-2023",
+   "clause": "59",
+   "page": 30,
+   "plain": "Faulty meter: a test visit within 3 working days, and an answer within 5 working days of the visit.",
+   "quote": [
+    "Distribution Company shall visit the customer's premises to test the meter within three working days of the report and a resolution provided within five working days of the visit."
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "light-forum",
+   "doc": "nerc-cpr-2023",
+   "clause": "50(2)",
+   "page": 26,
+   "plain": "The Forum Office should decide your complaint within two months.",
+   "quote": [
+    "a decision reached within a maximum period of two months from the date of receipt of a complaint by the Forum."
+   ]
+  },
+  {
+   "id": "light-appeal",
+   "doc": "nerc-cpr-2023",
+   "clause": "52(1)",
+   "page": 27,
+   "plain": "You can appeal to the regulator within 10 working days of the Forum's decision.",
+   "quote": [
+    "an appeal to the Commission within ten working days from the date of the decision"
+   ]
+  },
+  {
+   "id": "tel-deduction",
+   "doc": "ncc-qos-2026",
+   "clause": "Table 1, A1",
+   "page": 8,
+   "plain": "Unexplained deduction of your credit: an answer within 4 hours and a fix within 24 hours.",
+   "quote": [
+    "Inexplicable deduction of credit from consumer's account.",
+    "Feedback: 4hrs Resolution:24hrs"
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "tel-recharge",
+   "doc": "ncc-qos-2026",
+   "clause": "Table 1, A1",
+   "page": 8,
+   "plain": "Recharge that does not show: a fix within 24 hours, and your account credited.",
+   "quote": [
+    "When a consumer's recharge does not reflect in their account",
+    "Feedback: 4hrs Resolution:24hrs"
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "tel-second-level",
+   "doc": "ncc-qos-2026",
+   "clause": "3.0(2)",
+   "page": 52,
+   "plain": "If the network does not fix it, take it to the NCC.",
+   "quote": [
+    "This refers to unresolved escalated complaints received by the NCC through its various escalation channels."
+   ]
+  },
+  {
+   "id": "tel-escalate",
+   "doc": "ncc-qos-2026",
+   "clause": "3.0(7)",
+   "page": 52,
+   "plain": "If you are not satisfied, the network must tell you about your right to go to the NCC.",
+   "quote": [
+    "the operator must inform the customer of their right to escalate to the NCC"
+   ]
+  }
+ ],
+ "problems": [
+  {
+   "id": "atm-own",
+   "sector": "bank",
+   "title": "Cash machine of my own bank debited me but gave no cash",
+   "rules": [
+    "atm-own-bank"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "incident date"
+   ]
+  },
+  {
+   "id": "atm-other",
+   "sector": "bank",
+   "title": "Another bank's cash machine debited me but gave no cash",
+   "rules": [
+    "atm-other-bank"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "incident date"
+   ]
+  },
+  {
+   "id": "pos-web",
+   "sector": "bank",
+   "title": "Card terminal or website payment failed but I was debited",
+   "rules": [
+    "pos-web"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "incident date"
+   ]
+  },
+  {
+   "id": "transfer",
+   "sector": "bank",
+   "title": "Transfer left my account but did not arrive",
+   "rules": [
+    "transfer-returned",
+    "transfer-pending",
+    "transfer-dispute"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "fraud",
+   "sector": "bank",
+   "title": "Money left my account and I did not approve it",
+   "rules": [
+    "bank-refund",
+    "bank-fraud-time"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "complaint date"
+   ]
+  },
+  {
+   "id": "charges",
+   "sector": "bank",
+   "title": "My bank took charges I do not recognise",
+   "rules": [
+    "bank-refund",
+    "bank-charges-time"
+   ],
+   "next": [
+    "bank-ack",
+    "bank-to-cbn",
+    "bank-penalty"
+   ],
+   "ask": [
+    "complaint date"
+   ]
+  },
+  {
+   "id": "cut-off",
+   "sector": "electricity",
+   "title": "They cut my light",
+   "rules": [
+    "light-notice",
+    "light-written",
+    "light-no-notice",
+    "light-dispute",
+    "light-compensation",
+    "light-reconnect"
+   ],
+   "next": [
+    "light-forum",
+    "light-appeal"
+   ],
+   "ask": [
+    "state",
+    "incident date"
+   ]
+  },
+  {
+   "id": "estimated",
+   "sector": "electricity",
+   "title": "Estimated or crazy electricity bill",
+   "rules": [
+    "bill-estimated",
+    "bill-review",
+    "bill-overcharge",
+    "bill-refund-unmetered"
+   ],
+   "next": [
+    "light-forum",
+    "light-appeal"
+   ],
+   "ask": [
+    "state"
+   ]
+  },
+  {
+   "id": "meter",
+   "sector": "electricity",
+   "title": "My meter is faulty",
+   "rules": [
+    "meter-test"
+   ],
+   "next": [
+    "light-forum",
+    "light-appeal"
+   ],
+   "ask": [
+    "state",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "tel-deduction",
+   "sector": "telecom",
+   "title": "Network took my airtime without reason",
+   "rules": [
+    "tel-deduction"
+   ],
+   "next": [
+    "tel-escalate",
+    "tel-second-level"
+   ],
+   "ask": [
+    "complaint date"
+   ]
+  },
+  {
+   "id": "tel-recharge",
+   "sector": "telecom",
+   "title": "I recharged but the airtime did not show",
+   "rules": [
+    "tel-recharge"
+   ],
+   "next": [
+    "tel-escalate",
+    "tel-second-level"
+   ],
+   "ask": [
+    "complaint date"
+   ],
+   "gap": "A joint Central Bank and NCC plan for refunds within 30 seconds was published as a draft in 2026. We found no final version, so we do not quote it as a rule."
+  }
+ ],
+ "stateRegulated": {
+  "states": [
+   "Abia",
+   "Akwa Ibom",
+   "Anambra",
+   "Bayelsa",
+   "Edo",
+   "Ekiti",
+   "Enugu",
+   "Gombe",
+   "Imo",
+   "Kogi",
+   "Lagos",
+   "Nasarawa",
+   "Niger",
+   "Ogun",
+   "Ondo",
+   "Oyo",
+   "Plateau"
+  ],
+  "source": "https://businessday.ng/news/article/nerc-hands-over-akwa-ibom-power-market-control-to-state-regulator/",
+  "note": "Reported on 19 August 2026 as states that regulate their own electricity market. Akwa Ibom's change runs to 17 February 2027."
+ }
+}

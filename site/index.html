@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rights Desk Nigeria</title>
+<meta name="description" content="Find the exact official rule for a bank, electricity or phone network problem in Nigeria, see the time limit, and write your complaint.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Rights Desk Nigeria</a><nav aria-label="Main"><a href="#case-form">Open a case</a><a href="#assistant">Ask the agents</a><a href="#sources">Sources</a></nav></header>
+<main>
+<section class="intro"><h1>They owe you an answer. Here is the rule that says so.</h1>
+<p>Pick your problem. You get the official rule word for word, the page it is on, the time limit, and a complaint you can send.</p></section>
+<div class="desk">
+<form id="case-form" aria-label="Open a case">
+<div id="problems"></div>
+<div id="state-row" hidden><label for="state">Your state</label><input id="state" list="states" maxlength="40" autocomplete="address-level1"><datalist id="states"></datalist></div>
+<div class="dates"><div><label for="incident">Date it happened</label><input id="incident" type="date"></div><div><label for="complained">Date you complained, if you have</label><input id="complained" type="date"></div></div>
+<button type="submit">Open the case</button>
+<noscript><p>Please turn on JavaScript to use the desk.</p></noscript>
+</form>
+<div class="file">
+<section id="case" tabindex="-1" aria-live="polite" hidden></section>
+<section id="letter-box" hidden><h3>Your complaint</h3>
+<label for="company">Who is it for?</label><input id="company" maxlength="80" placeholder="Name of the bank, electricity company or network">
+<label for="details">What happened, in your own words</label><textarea id="details" rows="3" maxlength="600"></textarea>
+<p class="note">Do not type your PIN, BVN, password or card number here.</p>
+<button id="write" type="button">Write the complaint</button>
+<label for="letter">The letter</label><textarea id="letter" rows="16"></textarea>
+<button id="copy" type="button" class="quiet">Copy the letter</button> <span id="copied" role="status"></span></section>
+</div>
+</div>
+<section id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">Ask the agents</h2>
+<p>Say what happened in English or Pidgin. The front desk passes it to the bank, electricity or phone network agent. After each reply, code checks every quote against the official text.</p>
+<p class="note">Your chat goes to the AI provider you choose. Leave out account numbers, PINs and your BVN.</p>
+<p id="assistant-status" role="status">Loading the agents…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-tools"><div data-ns-slot="agents"></div><details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details></div><div data-ns-slot="chat"></div></div></section>
+<section id="sources"><h2>Sources</h2><p>Every rule here comes from these official documents.</p><ul id="documents"></ul>
+<p class="note">This is an independent site. It is not run by any regulator, and it is not legal advice.</p></section>
+</main>
+</body></html>

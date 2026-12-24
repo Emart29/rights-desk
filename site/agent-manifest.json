@@ -1,0 +1,84 @@
+{
+  "brand": "Rights Desk Nigeria",
+  "networks": [
+    {
+      "name": "rights_desk",
+      "front_man": "front_desk",
+      "hocon": "./rights_desk.network.json",
+      "description": "Exact official rules, time limits and complaint letters for bank, electricity and phone network problems in Nigeria.",
+      "tags": [
+        "nigeria",
+        "consumer-rights",
+        "complaints",
+        "banking",
+        "electricity",
+        "telecom"
+      ],
+      "sample_queries": [
+        "My transfer failed 4 days ago and the money has not come back. What does the rule say?",
+        "NEPA cut my light without any notice. I live in Kaduna.",
+        "MTN chop my airtime. Wetin I fit do?",
+        "Write a complaint to my bank about a failed POS payment on 20 December 2026.",
+        "Does the CBN rule say \"refunds must be made within 10 minutes\"?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other site. Other sites may read rules through the bridge after their visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "rights_desk",
+    "front_man": "front_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#12355b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "rights_desk",
+        "front_man": "front_desk",
+        "aliases": [
+          "rights_desk",
+          "front_desk"
+        ],
+        "url": "rights_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_problems",
+      "open_case",
+      "check_quote",
+      "write_complaint"
+    ]
+  }
+}

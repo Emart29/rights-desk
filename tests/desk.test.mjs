@@ -1,0 +1,13 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { Desk } from "../site/js/desk.js"; import { QuoteGuard } from "../site/quote-guard.js";
+const desk = new Desk(JSON.parse(readFileSync(new URL("../site/data/rulebook.json", import.meta.url)))); const T = "2026-12-24";
+const open = (x) => desk.buildCase(x, T);
+test("a passed limit is counted from the date it happened", () => { const d = open({ problemId: "atm-other", incidentDate: "2026-12-20" }).deadlines[0]; assert.equal(d.due, "2026-12-22"); assert.equal(d.status, "passed"); assert.equal(d.daysLate, 2); });
+test("working days skip the weekend", () => assert.equal(Desk.due("2026-12-18", { amount: 3, unit: "working days" }), "2026-12-23"));
+test("a missing date is asked for, not guessed", () => assert.equal(open({ problemId: "atm-own" }).deadlines[0].status, "date needed"));
+test("bad and future dates are refused", () => { assert.equal(open({ problemId: "atm-own", incidentDate: "2026-02-30" }).ok, false); assert.equal(open({ problemId: "atm-own", incidentDate: "2026-12-25" }).ok, false); assert.equal(open({ problemId: "atm-own", incidentDate: "2026-12-20", complaintDate: "2026-12-19" }).ok, false); });
+test("an unknown problem gets no rule", () => assert.equal(open({ problemId: "landlord" }).ok, false));
+test("states with their own regulator are flagged", () => { assert.match(open({ problemId: "cut-off", state: "lagos state" }).warnings[0], /Lagos State regulator/); assert.match(open({ problemId: "cut-off" }).warnings[0], /which state/); assert.match(open({ problemId: "cut-off", state: "Kano" }).warnings[0], /not on our list/); });
+test("real quotes pass and a changed number fails", () => { for (const id of desk.rules.keys()) assert.equal(desk.checkQuote(desk.receipt(id).quote).found, true, id); assert.equal(desk.checkQuote("Refunds on disputed/failed POS/Web transactions shall be treated within 24 hours.").found, false); });
+test("the letter carries every rule word for word and no private numbers", () => { const f = open({ problemId: "pos-web", incidentDate: "2026-12-20" }); const l = desk.letter(f, { company: "Demo Bank" }); for (const r of f.rights) assert.ok(l.includes(r.quote)); assert.match(l, /add it yourself/); });
+test("quotes are found in a reply", () => assert.deepEqual(QuoteGuard.quotes('The rule: "All Instant EFT disputes shall be resolved within 3-working days." ok'), ["All Instant EFT disputes shall be resolved within 3-working days."]));

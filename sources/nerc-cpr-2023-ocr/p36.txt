@@ -1,0 +1,58 @@
+APWONs
+
+SCHEDULE 2
+Bill Details
+
+Customer's Name.
+
+Customer’s account number.
+
+The supply address to which the bill refers.
+
+A bill delivery address if different from the supply address.
+
+The meter number of the meter recording the electricity usage at the supply
+address. Where there is more than one meter all meter numbers must be
+shown.
+
+The date of production of the bill.
+
+The period covered by the bill.
+
+The relevant tariff/tariffs on which the bill is based.
+
+Where a multiplier (meter constant) is applied, the value of the multiplier.
+
+The previous and present meter readings.
+
+Dates of previous and present meter readings.
+
+An indicator to show whether the current and previous readings were actual or
+estimated meter readings.
+
+The total amount (kWh) of electricity used in the period covered by the bill.
+The total value (Naira) of electricity used in the period covered by the bill.
+Details and value of any charges applied to the period covered by the bill. All
+such charges must be shown separated and must not be aggregated.
+
+The amount of any arrears/credits brought forward from the previous bill.
+
+The total amount of the current bill. This must include any arrears/credit brought
+forward from the previous bill.
+
+The due date for payment.
+
+A telephone number for billing and payment enquiries.
+
+Details of the Distribution Company’s complaint handling process.
+
+A summary of methods of payment and payment arrangement options. This
+must include details of payment.
+
+Feeder Nomenclature assigned to the feeder assigned to the customer.
+
+Tariff Band assigned to the Customer (A — E)
+
+A Distribution Company may include additional information on its bills either in
+a pre-printed or computer-printed format but under no circumstance shail this
+be included to the exclusion of the information listed above. uth
