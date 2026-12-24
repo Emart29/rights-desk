@@ -33,8 +33,10 @@ def page_texts(doc, page):
             text = re.sub(bad, good, text)
         return [tidy(text)]
     out = []
+    # Some files print headings beside the text. "textFrom" starts reading to the right of them.
+    crop = ["-x", str(doc["textFrom"]), "-y", "0", "-W", "2000", "-H", "2000"] if "textFrom" in doc else []
     for mode in ("-raw", "-layout"):
-        run = subprocess.run(["pdftotext", mode, "-f", str(page), "-l", str(page), str(ROOT / "sources" / doc["file"]), "-"],
+        run = subprocess.run(["pdftotext", mode, *crop, "-f", str(page), "-l", str(page), str(ROOT / "sources" / doc["file"]), "-"],
                              capture_output=True, text=True, check=True)
         out.append(tidy(run.stdout))
     return out

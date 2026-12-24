@@ -144,7 +144,8 @@
    "file": "constitution-1999.pdf",
    "url": "https://www.constituteproject.org/constitution/Nigeria_2011.pdf",
    "note": "This copy is from the Constitute Project. The Constitution has been changed since 2011. We found no change to the sections quoted here.",
-   "sha256": "e3197781baa29975ce7fd84a85d60b68b3adff2bea1c232d08f2a8def0275776"
+   "sha256": "e3197781baa29975ce7fd84a85d60b68b3adff2bea1c232d08f2a8def0275776",
+   "textFrom": 190
   }
  ],
  "rules": [
