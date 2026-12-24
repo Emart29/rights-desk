@@ -26,8 +26,8 @@ export class QuoteGuard {
     if (!found.size) return;
     const bad = [...found].filter((q) => !desk.checkQuote(q).found);
     const note = document.createElement("p"); note.className = `quote-check ${bad.length ? "bad" : "good"}`;
-    note.textContent = bad.length ? "Not word for word in the official rules, so do not rely on it:"
-      : `${found.size === 1 ? "The quote is" : `All ${found.size} quotes are`} word for word in the official rules.`;
+    note.textContent = bad.length ? "Not word for word in the official sources, so do not rely on it:"
+      : `${found.size === 1 ? "The quote is" : `All ${found.size} quotes are`} word for word in the official source.`;
     for (const quote of bad) { const line = document.createElement("span"); line.className = "bad-quote"; line.textContent = quote; note.append(line); }
     message.append(note);
   }

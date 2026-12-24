@@ -59,6 +59,47 @@
    "file": "ncc-qos-2026.pdf",
    "url": "https://www.ncc.gov.ng/sites/default/files/2026-08/Quality-of-Service-Business-Rules-2026.pdf",
    "sha256": "5b8613c121ee1e640106d1505ea5ab6ad042321c7b5c71866c5000aa5dfd7953"
+  },
+  {
+   "id": "enugu-csp-2024",
+   "issuer": "Enugu State Electricity Regulatory Commission",
+   "title": "Customer Service Standards and Protection Regulation (EERC-R-005-2024)",
+   "date": "September 2024",
+   "file": "enugu-csp-2024.pdf",
+   "url": "https://eerc.en.gov.ng/regulatory-instruments/regulatory/eerc-customer-service-standards-and-protection-regulation/download",
+   "sha256": "e7ddd4704285151a4e64a7931010a9d7de3549c6d9311017e7efbf19a92cf55f"
+  },
+  {
+   "id": "kogi-cpr-2025",
+   "issuer": "Kogi State Electricity Regulatory Commission",
+   "title": "KERC Customer Protection Regulations 2025 (KERC-R-01-2025)",
+   "date": "2025",
+   "file": "kogi-cpr-2025.pdf",
+   "url": "https://kineng-admin-portal.lon1.digitaloceanspaces.com/media/website/regulations/KERC_Customer_Protection_Regulations_structured_KERC.pdf",
+   "sha256": "77611558693397d2ba7918fefad9628147433cfd6aaa48e71c90990c344f78b1"
+  },
+  {
+   "id": "anambra-cpr-2026",
+   "issuer": "Anambra State Electricity Regulatory Commission",
+   "title": "Customer Protection Regulations 2026 (ASERC-R-CA/001-2026)",
+   "date": "3 June 2026",
+   "file": "anambra-cpr-2026-pages.pdf",
+   "scanned": true,
+   "ocr": "anambra-cpr-2026-ocr",
+   "originalSha256": "3318c99a433dee97443c5dc371eeab2fd06f546890455b22ec1592eb92fa6d4d",
+   "url": "https://aserc.anambrastate.gov.ng/wp-content/uploads/2026/09/CUSTOMER-PROTECTION-REGULATIONS-2026.pdf",
+   "sha256": "a12fd00496e8cbbad7134088b3e9d66be9de83a2956d10e2e09c98c35a681a93"
+  },
+  {
+   "id": "ogun-summary-2026",
+   "issuer": "Ogun State Electricity Regulatory Commission",
+   "title": "OGSERC's summary of its Customer Service Standards and Protection Regulations, 2026",
+   "date": "2026",
+   "file": "ogun-summary-2026.txt",
+   "web": true,
+   "url": "https://ogserc.org.ng/consumer-complaint",
+   "note": "These words come from the regulator's own summary page. We did not find the full Regulations published there. Where the two differ, the Regulations apply.",
+   "sha256": "35b7afc2a87eb785db39213ee116e2e05b2d6d797fc5a521674ddf6d1de539bc"
   }
  ],
  "rules": [
@@ -381,6 +422,51 @@
    }
   },
   {
+   "id": "light-company",
+   "doc": "nerc-cpr-2023",
+   "clause": "43(7)",
+   "page": 21,
+   "plain": "The electricity company must resolve your complaint within 15 days.",
+   "quote": [
+    "The complaint shall be resolved expeditiously but no later than 15 days of being received by the CCU"
+   ],
+   "deadline": {
+    "amount": 15,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "light-company-bill",
+   "doc": "nerc-cpr-2023",
+   "clause": "43(7)",
+   "page": 21,
+   "plain": "Complaints about a bill or a meter must be resolved within one month.",
+   "quote": [
+    "where the complaints concern meter accuracy and reconciliation of bills in which case the complaint shall be resolved within a billing cycle of one month."
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "month",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "light-refer",
+   "doc": "nerc-cpr-2023",
+   "clause": "43(9)",
+   "page": 22,
+   "plain": "Not settled after 30 days? You can take it to the regulator's Forum Office.",
+   "quote": [
+    "complaint(s) to the Commission's Forum Office at the expiration of the maximum allowable period of 30 days."
+   ],
+   "opens": {
+    "amount": 30,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
    "id": "light-forum",
    "doc": "nerc-cpr-2023",
    "clause": "50(2)",
@@ -450,6 +536,758 @@
    "plain": "If you are not satisfied, the network must tell you about your right to go to the NCC.",
    "quote": [
     "the operator must inform the customer of their right to escalate to the NCC"
+   ]
+  },
+  {
+   "id": "enugu-light-notice",
+   "doc": "enugu-csp-2024",
+   "clause": "18(2)(b)-(c)",
+   "page": 11,
+   "plain": "You get at least 10 days to pay, then at least 2 working days before they can cut you off.",
+   "quote": [
+    "The payment date must be at least 10 days from the date of the delivery of the bill to the customer.",
+    "is not less than 2 working days after the payment date."
+   ]
+  },
+  {
+   "id": "enugu-light-no-notice",
+   "doc": "enugu-csp-2024",
+   "clause": "19",
+   "page": 11,
+   "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
+   "quote": [
+    "customer's electricity supply without notice on the following grounds",
+    "Where the customer is connected to the Service Provider's network in an unauthorised manner.",
+    "Where the customer's connection is considered to be dangerous to the integrity of the network",
+    "Where the Service Provider is not granted access to read a meter that is located within the customer's premises."
+   ]
+  },
+  {
+   "id": "enugu-light-written",
+   "doc": "enugu-csp-2024",
+   "clause": "22",
+   "page": 12,
+   "plain": "When they cut your supply, they must leave a written notice.",
+   "quote": [
+    "the Service Provider shall leave a written notice of disconnection"
+   ]
+  },
+  {
+   "id": "enugu-light-paid",
+   "doc": "enugu-csp-2024",
+   "clause": "23(1)(a)",
+   "page": 12,
+   "plain": "They must not cut you off for non-payment if you have paid the bill.",
+   "quote": [
+    "The Service Provider shall not disconnect a customer's supply of electricity for non- payment where",
+    "the customer has paid the amount billed."
+   ]
+  },
+  {
+   "id": "enugu-light-dispute",
+   "doc": "enugu-csp-2024",
+   "clause": "23(1)(c)",
+   "page": 12,
+   "plain": "They must not cut you off over a bill you have formally complained about while the complaint is open.",
+   "quote": [
+    "the customer has filed a complaint on the unpaid bill in accordance with the Commission's customer complaints procedure and the complaint remains unresolved."
+   ]
+  },
+  {
+   "id": "enugu-light-compensation",
+   "doc": "enugu-csp-2024",
+   "clause": "24(2)",
+   "page": 13,
+   "plain": "Wrongly cut off: you are owed energy credits for each day, based on your average daily use.",
+   "quote": [
+    "Customers shall be compensated with energy credits that are equivalent to their average daily consumption computed on the basis of their consumption or bills for the last 3 months, for each day the wrongful disconnection lasts."
+   ]
+  },
+  {
+   "id": "enugu-light-reconnect",
+   "doc": "enugu-csp-2024",
+   "clause": "53",
+   "page": 27,
+   "plain": "Once you have paid or agreed a payment plan, they must reconnect you within 24 hours of your request.",
+   "quote": [
+    "the customer shall be reconnected within twenty-four hours of his request for reconnection."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request"
+   }
+  },
+  {
+   "id": "enugu-bill-review",
+   "doc": "enugu-csp-2024",
+   "clause": "33(1)",
+   "page": 16,
+   "plain": "They must review your bill if you ask.",
+   "quote": [
+    "A Service Provider shall review a customer's bill when requested to do so by a customer."
+   ]
+  },
+  {
+   "id": "enugu-bill-overcharge",
+   "doc": "enugu-csp-2024",
+   "clause": "33(7)",
+   "page": 17,
+   "plain": "If they overcharged you, they must tell you in writing and credit your next bill.",
+   "quote": [
+    "it shall repay the amount by crediting the exact amount overcharged to the customer's next bill."
+   ]
+  },
+  {
+   "id": "enugu-meter-test",
+   "doc": "enugu-csp-2024",
+   "clause": "52",
+   "page": 27,
+   "plain": "Faulty meter: a visit within 3 working days, and an answer within 5 working days of the visit.",
+   "quote": [
+    "shall visit the customer's premises to check the meter within three (3) working days of the report and a resolution provided within five working days of the visit."
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "enugu-light-company",
+   "doc": "enugu-csp-2024",
+   "clause": "39(7)",
+   "page": 20,
+   "plain": "The electricity company must resolve your complaint within 15 days.",
+   "quote": [
+    "no later than 15 days of being received by the CCU"
+   ],
+   "deadline": {
+    "amount": 15,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "enugu-light-company-bill",
+   "doc": "enugu-csp-2024",
+   "clause": "39(7)",
+   "page": 20,
+   "plain": "Complaints about a bill or a meter must be resolved within one month.",
+   "quote": [
+    "the complaint shall be resolved within a billing cycle of one month."
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "month",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "enugu-light-refer",
+   "doc": "enugu-csp-2024",
+   "clause": "39(9)",
+   "page": 21,
+   "plain": "Not settled after 30 days? You can take it to the regulator's Customer Complaints Resolution Desk.",
+   "quote": [
+    "Customer Complaints Resolution Desk (CCRD) at the expiration of the maximum allowable period of 30 days."
+   ],
+   "opens": {
+    "amount": 30,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "enugu-light-forum",
+   "doc": "enugu-csp-2024",
+   "clause": "44(1)",
+   "page": 23,
+   "plain": "The regulator's complaints desk should decide within two months.",
+   "quote": [
+    "a decision reached within a maximum period of two months from the date of receipt of a complaint by the CCRD."
+   ]
+  },
+  {
+   "id": "enugu-light-appeal",
+   "doc": "enugu-csp-2024",
+   "clause": "46(1)",
+   "page": 24,
+   "plain": "You can appeal to the regulator within 10 working days of the desk's decision.",
+   "quote": [
+    "an appeal to the Commission within ten working days from the date of the decision"
+   ]
+  },
+  {
+   "id": "kogi-light-notice",
+   "doc": "kogi-cpr-2025",
+   "clause": "20(2)(b)-(c)",
+   "page": 12,
+   "plain": "You get at least 10 days to pay, then at least 2 working days before they can cut you off.",
+   "quote": [
+    "The payment date must be at least 10 days from the date of the delivery of the bill to the customer.",
+    "2 working days after the payment date."
+   ]
+  },
+  {
+   "id": "kogi-light-no-notice",
+   "doc": "kogi-cpr-2025",
+   "clause": "21",
+   "page": 12,
+   "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
+   "quote": [
+    "Company may disconnect a customer's electricity supply without notice on the following grounds",
+    "Where the customer is connected to the Distribution Company's network in an unauthorized manner.",
+    "dangerous to the integrity of the network",
+    "Where the Distribution Company is not granted access to read a meter that is located within the customer's premises."
+   ]
+  },
+  {
+   "id": "kogi-light-written",
+   "doc": "kogi-cpr-2025",
+   "clause": "24",
+   "page": 13,
+   "plain": "When they cut your supply, they must leave a written notice.",
+   "quote": [
+    "the Distribution Company shall leave a written notice of disconnection"
+   ]
+  },
+  {
+   "id": "kogi-light-paid",
+   "doc": "kogi-cpr-2025",
+   "clause": "25(1)(a)",
+   "page": 13,
+   "plain": "They must not cut you off for non-payment if you have paid the bill.",
+   "quote": [
+    "A Distribution Company shall not disconnect a customer's supply of electricity for non-payment where",
+    "The customer has paid the amount billed."
+   ]
+  },
+  {
+   "id": "kogi-light-dispute",
+   "doc": "kogi-cpr-2025",
+   "clause": "25(1)(c)",
+   "page": 13,
+   "plain": "They must not cut you off over a bill you have formally complained about while the complaint is open.",
+   "quote": [
+    "The customer has filed a complaint on the unpaid bill in accordance with the Commission's customer complaints procedure and the complaint remains unresolved."
+   ]
+  },
+  {
+   "id": "kogi-light-compensation",
+   "doc": "kogi-cpr-2025",
+   "clause": "26(2)",
+   "page": 14,
+   "plain": "Wrongly cut off: you are owed energy credits for each day, based on your average daily use.",
+   "quote": [
+    "Customers shall be compensated with energy credits, that are equivalent to their average daily consumption computed on the basis of their consumption or bills for the last 3 months, for each day the wrongful disconnection lasts."
+   ]
+  },
+  {
+   "id": "kogi-light-reconnect",
+   "doc": "kogi-cpr-2025",
+   "clause": "60",
+   "page": 31,
+   "plain": "Once you have paid or agreed a payment plan, they must reconnect you within 24 hours of your request.",
+   "quote": [
+    "the customer shall be reconnected within twenty-four hours of his request for reconnection."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request"
+   }
+  },
+  {
+   "id": "kogi-bill-estimated",
+   "doc": "kogi-cpr-2025",
+   "clause": "35",
+   "page": 17,
+   "plain": "With no meter, the estimate must follow a method the regulator approved.",
+   "quote": [
+    "on an estimated energy consumption which shall be calculated in accordance with a method approved by the Commission."
+   ]
+  },
+  {
+   "id": "kogi-bill-review",
+   "doc": "kogi-cpr-2025",
+   "clause": "36(1)",
+   "page": 17,
+   "plain": "They must review your bill if you ask.",
+   "quote": [
+    "A Distribution Company shall review a customer's bill when requested to do so by a customer."
+   ]
+  },
+  {
+   "id": "kogi-bill-overcharge",
+   "doc": "kogi-cpr-2025",
+   "clause": "36(7)",
+   "page": 18,
+   "plain": "If they overcharged you, they must tell you in writing and credit your next bill.",
+   "quote": [
+    "it shall repay the amount by crediting the exact amount overcharged to the customer's next bill."
+   ]
+  },
+  {
+   "id": "kogi-bill-refund-unmetered",
+   "doc": "kogi-cpr-2025",
+   "clause": "42",
+   "page": 21,
+   "plain": "If they did not follow the approved method, they must refund the extra at the next bill.",
+   "quote": [
+    "the Distribution Company shall refund the excess charges to the customer at the next billing cycle."
+   ]
+  },
+  {
+   "id": "kogi-meter-test",
+   "doc": "kogi-cpr-2025",
+   "clause": "59",
+   "page": 31,
+   "plain": "Faulty meter: a test visit within 3 working days, and an answer within 5 working days of the visit.",
+   "quote": [
+    "shall visit the customer's premises to test the meter within three working days of the report and a resolution provided within five working days of the visit."
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "kogi-light-company",
+   "doc": "kogi-cpr-2025",
+   "clause": "43(7)",
+   "page": 22,
+   "plain": "The electricity company must resolve your complaint within 15 days.",
+   "quote": [
+    "not later than 15 days of being received by the CCU"
+   ],
+   "deadline": {
+    "amount": 15,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "kogi-light-company-bill",
+   "doc": "kogi-cpr-2025",
+   "clause": "43(7)",
+   "page": 22,
+   "plain": "Complaints about a bill or a meter must be resolved within one month.",
+   "quote": [
+    "the complaint shall be resolved within a billing cycle of one month."
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "month",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "kogi-light-refer",
+   "doc": "kogi-cpr-2025",
+   "clause": "43(9)",
+   "page": 23,
+   "plain": "Not settled after 30 days? You can take it to the regulator's Forum Office.",
+   "quote": [
+    "at the expiration of the maximum allowable period of 30 days."
+   ],
+   "opens": {
+    "amount": 30,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "kogi-light-forum",
+   "doc": "kogi-cpr-2025",
+   "clause": "50(2)",
+   "page": 27,
+   "plain": "The Forum Office should decide your complaint within two months.",
+   "quote": [
+    "a decision reached within a maximum period of two months from the date of receipt of a complaint by the Forum."
+   ]
+  },
+  {
+   "id": "kogi-light-appeal",
+   "doc": "kogi-cpr-2025",
+   "clause": "52(1)",
+   "page": 28,
+   "plain": "You can appeal to the regulator within 10 working days of the Forum's decision.",
+   "quote": [
+    "an appeal to the Commission within ten working days from the date of the decision"
+   ]
+  },
+  {
+   "id": "anambra-light-notice",
+   "doc": "anambra-cpr-2026",
+   "clause": "20(2)(b)-(c)",
+   "page": 11,
+   "plain": "You get at least 10 days to pay, then at least 2 working days before they can cut you off.",
+   "quote": [
+    "The payment date must be at least 10 days from the date of the delivery of the bill to the customer.",
+    "disconnection for non-payment is not less than 2 working days after the payment date."
+   ]
+  },
+  {
+   "id": "anambra-light-no-notice",
+   "doc": "anambra-cpr-2026",
+   "clause": "21(1)",
+   "page": 11,
+   "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
+   "quote": [
+    "Distribution Company may disconnect a customer's electricity supply without notice on the following grounds",
+    "Where the customer is connected to the Distribution Company's network in unauthorized manner.",
+    "Where the customer's connection is considered to be dangerous to the integrity of the network",
+    "Where the Distribution Company is not granted access to read a meter or inspect a meter that is located within the customer's premises."
+   ]
+  },
+  {
+   "id": "anambra-light-written",
+   "doc": "anambra-cpr-2026",
+   "clause": "24",
+   "page": 12,
+   "plain": "When they cut your supply, they must leave a written notice.",
+   "quote": [
+    "the Distribution Company shall leave a written notice of disconnection"
+   ]
+  },
+  {
+   "id": "anambra-light-paid",
+   "doc": "anambra-cpr-2026",
+   "clause": "25(1)(a)",
+   "page": 12,
+   "plain": "They must not cut you off for non-payment if you have paid the bill.",
+   "quote": [
+    "A Distribution Company shall not disconnect a customer's supply of electricity for non-payment where",
+    "The customer has paid the amount billed."
+   ]
+  },
+  {
+   "id": "anambra-light-dispute",
+   "doc": "anambra-cpr-2026",
+   "clause": "25(1)(c)",
+   "page": 12,
+   "plain": "They must not cut you off over a bill you have formally complained about while the complaint is open.",
+   "quote": [
+    "customer has filed a complaint on the unpaid bill in accordance with the Commission's customer complaints procedure and the complaint remains unresolved."
+   ]
+  },
+  {
+   "id": "anambra-light-compensation",
+   "doc": "anambra-cpr-2026",
+   "clause": "26(2)",
+   "page": 12,
+   "plain": "Wrongly cut off: you are owed energy credits for each day, based on your average daily use.",
+   "quote": [
+    "Customers shall be compensated with energy credits, that are equivalent to their average daily consumption computed on the basis of their consumption or bills for the last 3months, for each day the wrongful disconnection lasts."
+   ]
+  },
+  {
+   "id": "anambra-light-reconnect",
+   "doc": "anambra-cpr-2026",
+   "clause": "60",
+   "page": 29,
+   "plain": "Once you have paid or agreed a payment plan, they must reconnect you within 24 hours of your request.",
+   "quote": [
+    "the customer shall be reconnected within twenty-four hours of his request for reconnection."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request"
+   }
+  },
+  {
+   "id": "anambra-bill-estimated",
+   "doc": "anambra-cpr-2026",
+   "clause": "35",
+   "page": 16,
+   "plain": "With no meter, the estimate must follow a method the regulator approved.",
+   "quote": [
+    "on an estimated energy consumption which shall be calculated in accordance with a method approved by the Commission."
+   ]
+  },
+  {
+   "id": "anambra-bill-review",
+   "doc": "anambra-cpr-2026",
+   "clause": "36(1)",
+   "page": 16,
+   "plain": "They must review your bill if you ask.",
+   "quote": [
+    "A Distribution Company shall review a customer's bill when requested to do so by a customer."
+   ]
+  },
+  {
+   "id": "anambra-bill-overcharge",
+   "doc": "anambra-cpr-2026",
+   "clause": "36(7)",
+   "page": 17,
+   "plain": "If they overcharged you, they must tell you in writing and credit your next bill.",
+   "quote": [
+    "it shall repay the amount by crediting the exact amount over charged to the customer's next bill."
+   ]
+  },
+  {
+   "id": "anambra-bill-refund-unmetered",
+   "doc": "anambra-cpr-2026",
+   "clause": "42",
+   "page": 19,
+   "plain": "If they did not follow the approved method, they must refund the extra at the next bill.",
+   "quote": [
+    "the Distribution Company shall refund the excess charges to the customer at the Next billing cycle."
+   ]
+  },
+  {
+   "id": "anambra-meter-test",
+   "doc": "anambra-cpr-2026",
+   "clause": "59",
+   "page": 29,
+   "plain": "Faulty meter: a test visit within 3 working days, and an answer within 5 working days of the visit.",
+   "quote": [
+    "shall visit the customer's premises to test the meter within three working days of the report"
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "anambra-light-company",
+   "doc": "anambra-cpr-2026",
+   "clause": "43(7)",
+   "page": 20,
+   "plain": "The electricity company must resolve your complaint within 10 days.",
+   "quote": [
+    "no later than ten (10) days of being received by the CCU"
+   ],
+   "deadline": {
+    "amount": 10,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "anambra-light-company-bill",
+   "doc": "anambra-cpr-2026",
+   "clause": "43(7)",
+   "page": 20,
+   "plain": "Complaints about a bill or a meter must be resolved within one month.",
+   "quote": [
+    "the complaint shall be resolved within a billing cycle of one month."
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "month",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "anambra-light-refer",
+   "doc": "anambra-cpr-2026",
+   "clause": "43(9)",
+   "page": 21,
+   "plain": "Not settled after 21 days? You can take it to the regulator's Forum Office.",
+   "quote": [
+    "Commission's Forum Office at the expiration of the maximum allowable period of twenty-one (21) days."
+   ],
+   "opens": {
+    "amount": 21,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "anambra-light-forum",
+   "doc": "anambra-cpr-2026",
+   "clause": "50(2)",
+   "page": 25,
+   "plain": "The Forum Office should decide your complaint within 45 days.",
+   "quote": [
+    "a decision reached within a maximum period of forty-five (45) days from the date of receipt of a complaint by the Forum."
+   ]
+  },
+  {
+   "id": "anambra-light-appeal",
+   "doc": "anambra-cpr-2026",
+   "clause": "52(1)",
+   "page": 27,
+   "plain": "You can appeal to the regulator within 10 working days of the Forum's decision.",
+   "quote": [
+    "appeal to the Commission within ten working days from the date of the decision"
+   ]
+  },
+  {
+   "id": "ogun-light-notice",
+   "doc": "ogun-summary-2026",
+   "clause": "Billing and meter reading; Disconnection",
+   "plain": "You get at least 10 days to pay, then at least 2 working days before they can cut you off.",
+   "quote": [
+    "The payment date must be at least 10 days after the bill is delivered to you",
+    "the disconnection may not take place earlier than 2 working days after the payment date."
+   ]
+  },
+  {
+   "id": "ogun-light-no-notice",
+   "doc": "ogun-summary-2026",
+   "clause": "When you can be disconnected",
+   "plain": "They can cut supply without notice only for an illegal or dangerous connection, or if they cannot get in to read the meter.",
+   "quote": [
+    "You may be disconnected without notice if you are connected to the network without authorisation, if your connection is dangerous to the network or affects other customers' supply, or if you do not give access to read a meter inside your premises."
+   ]
+  },
+  {
+   "id": "ogun-light-written",
+   "doc": "ogun-summary-2026",
+   "clause": "The disconnection notice",
+   "plain": "When they cut your supply, they must leave a written notice.",
+   "quote": [
+    "Whenever you are disconnected, the company must leave a written notice"
+   ]
+  },
+  {
+   "id": "ogun-light-paid",
+   "doc": "ogun-summary-2026",
+   "clause": "When you must not be disconnected",
+   "plain": "They must not cut you off for non-payment if you have paid the bill.",
+   "quote": [
+    "When you must not be disconnected",
+    "You have paid the amount billed."
+   ]
+  },
+  {
+   "id": "ogun-light-dispute",
+   "doc": "ogun-summary-2026",
+   "clause": "When you must not be disconnected",
+   "plain": "They must not cut you off over a bill you have formally complained about while the complaint is open.",
+   "quote": [
+    "When you must not be disconnected",
+    "You have complained about the unpaid bill and your complaint has not yet been resolved."
+   ]
+  },
+  {
+   "id": "ogun-light-compensation",
+   "doc": "ogun-summary-2026",
+   "clause": "Wrongful disconnection",
+   "plain": "Wrongly cut off: you are owed energy credits for each day, based on your average daily use.",
+   "quote": [
+    "the company must compensate you with energy credits equal to your average daily consumption over the last three months, for each day the wrongful disconnection lasts."
+   ]
+  },
+  {
+   "id": "ogun-light-reconnect",
+   "doc": "ogun-summary-2026",
+   "clause": "Getting reconnected",
+   "plain": "Once you have paid or agreed a payment plan, they must reconnect you within 24 hours of your request.",
+   "quote": [
+    "pay the charges due or agree a payment arrangement. You are reconnected within 24 hours of asking."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request"
+   }
+  },
+  {
+   "id": "ogun-bill-estimated",
+   "doc": "ogun-summary-2026",
+   "clause": "Estimated bills",
+   "plain": "With no meter, the estimate must follow a method the regulator approved.",
+   "quote": [
+    "If you have no meter, your bill is estimated by a method approved by the Commission"
+   ]
+  },
+  {
+   "id": "ogun-bill-review",
+   "doc": "ogun-summary-2026",
+   "clause": "Your rights",
+   "plain": "They must review your bill if you ask.",
+   "quote": [
+    "Ask for your bill to be reviewed, and for a special meter reading if a reading looks wrong."
+   ]
+  },
+  {
+   "id": "ogun-bill-overcharge",
+   "doc": "ogun-summary-2026",
+   "clause": "Your rights",
+   "plain": "If they overcharged you, they must tell you in writing and credit your next bill.",
+   "quote": [
+    "Be told in writing within five working days if you have been overcharged, and have the exact amount credited to your next bill."
+   ]
+  },
+  {
+   "id": "ogun-meter-test",
+   "doc": "ogun-summary-2026",
+   "clause": "Service standards",
+   "plain": "Faulty meter: a visit within 3 working days, and an answer within 5 working days of the visit.",
+   "quote": [
+    "a visit within 3 working days of your report and a resolution within 5 working days of the visit."
+   ],
+   "deadline": {
+    "amount": 3,
+    "unit": "working days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "ogun-light-company",
+   "doc": "ogun-summary-2026",
+   "clause": "How to complain",
+   "plain": "The electricity company must resolve your complaint within 15 days.",
+   "quote": [
+    "If your complaint is not resolved within 15 days, the company must write to you with its reasons and may take no more than 15 more days"
+   ],
+   "deadline": {
+    "amount": 15,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "ogun-light-company-bill",
+   "doc": "ogun-summary-2026",
+   "clause": "How to complain",
+   "plain": "Complaints about a bill or a meter must be resolved within one month.",
+   "quote": [
+    "A complaint about meter accuracy or a bill reconciliation is resolved within one billing cycle of one month"
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "month",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "ogun-light-refer",
+   "doc": "ogun-summary-2026",
+   "clause": "How to complain",
+   "plain": "Not settled after 30 days? You can take it to the regulator.",
+   "quote": [
+    "Still not resolved after 30 days? Take it to OGSERC."
+   ],
+   "opens": {
+    "amount": 30,
+    "unit": "days",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "ogun-light-forum",
+   "doc": "ogun-summary-2026",
+   "clause": "How to complain",
+   "plain": "The regulator should decide your complaint within two months.",
+   "quote": [
+    "You receive a written decision within two months of OGSERC receiving your complaint, or a written explanation of the delay."
+   ]
+  },
+  {
+   "id": "ogun-light-appeal",
+   "doc": "ogun-summary-2026",
+   "clause": "How to complain",
+   "plain": "You can appeal to the regulator within 10 working days of its decision.",
+   "quote": [
+    "You may appeal to OGSERC within ten working days of the decision."
    ]
   }
  ],
@@ -587,12 +1425,15 @@
     "light-no-notice"
    ],
    "next": [
+    "light-company",
+    "light-refer",
     "light-forum",
     "light-appeal"
    ],
    "ask": [
     "state",
-    "incident date"
+    "incident date",
+    "complaint date"
    ]
   },
   {
@@ -606,6 +1447,8 @@
     "bill-refund-unmetered"
    ],
    "next": [
+    "light-company-bill",
+    "light-refer",
     "light-forum",
     "light-appeal"
    ],
@@ -621,6 +1464,8 @@
     "meter-test"
    ],
    "next": [
+    "light-company-bill",
+    "light-refer",
     "light-forum",
     "light-appeal"
    ],
@@ -663,25 +1508,237 @@
  ],
  "stateRegulated": {
   "states": [
-   "Abia",
-   "Akwa Ibom",
-   "Anambra",
-   "Bayelsa",
-   "Edo",
-   "Ekiti",
-   "Enugu",
-   "Gombe",
-   "Imo",
-   "Kogi",
-   "Lagos",
-   "Nasarawa",
-   "Niger",
-   "Ogun",
-   "Ondo",
-   "Oyo",
-   "Plateau"
+   {
+    "name": "Abia",
+    "regulator": {
+     "name": "Abia State Electricity Regulatory Authority",
+     "email": "info.asera@abiastate.gov.ng",
+     "phone": "0707 909 2439",
+     "address": "15 Library Avenue, Umuahia",
+     "website": "https://asera.abiastate.gov.ng"
+    }
+   },
+   {
+    "name": "Akwa Ibom",
+    "regulator": {
+     "name": "Akwa Ibom State electricity regulator"
+    }
+   },
+   {
+    "name": "Anambra",
+    "regulator": {
+     "name": "Anambra State Electricity Regulatory Commission",
+     "email": "info@aserc.anambrastate.gov.ng",
+     "phone": "0916 240 2960",
+     "address": "ASERC Complex, Old Government House Complex, Awka",
+     "website": "https://aserc.anambrastate.gov.ng"
+    },
+    "rules": {
+     "light-notice": "anambra-light-notice",
+     "light-no-notice": "anambra-light-no-notice",
+     "light-written": "anambra-light-written",
+     "light-paid": "anambra-light-paid",
+     "light-dispute": "anambra-light-dispute",
+     "light-compensation": "anambra-light-compensation",
+     "light-reconnect": "anambra-light-reconnect",
+     "bill-estimated": "anambra-bill-estimated",
+     "bill-review": "anambra-bill-review",
+     "bill-overcharge": "anambra-bill-overcharge",
+     "bill-refund-unmetered": "anambra-bill-refund-unmetered",
+     "meter-test": "anambra-meter-test",
+     "light-company": "anambra-light-company",
+     "light-company-bill": "anambra-light-company-bill",
+     "light-refer": "anambra-light-refer",
+     "light-forum": "anambra-light-forum",
+     "light-appeal": "anambra-light-appeal"
+    }
+   },
+   {
+    "name": "Bayelsa",
+    "regulator": {
+     "name": "Bayelsa State Electricity Regulatory Authority",
+     "email": "office@byera.energy",
+     "phone": "0912 263 6936",
+     "address": "Oxbow Lake, Yenagoa",
+     "website": "https://byera.energy"
+    }
+   },
+   {
+    "name": "Edo",
+    "regulator": {
+     "name": "Edo State Electricity Regulatory Commission"
+    }
+   },
+   {
+    "name": "Ekiti",
+    "regulator": {
+     "name": "Ekiti State Electricity Regulatory Bureau",
+     "email": "ekserbconsumercomplaints@ekitistate.gov.ng",
+     "phone": "0902 513 5387",
+     "address": "Former NERC Forum Office, opposite Ayemi Garage, Iworoko Road, Ado-Ekiti",
+     "website": "https://ekserb.ng"
+    }
+   },
+   {
+    "name": "Enugu",
+    "regulator": {
+     "name": "Enugu State Electricity Regulatory Commission",
+     "email": "ccrd@eerc.en.gov.ng",
+     "phone": "0707 205 1569",
+     "address": "No 2 Forest Close, off Forest Crescent, GRA, Enugu",
+     "website": "https://eerc.en.gov.ng"
+    },
+    "rules": {
+     "light-notice": "enugu-light-notice",
+     "light-no-notice": "enugu-light-no-notice",
+     "light-written": "enugu-light-written",
+     "light-paid": "enugu-light-paid",
+     "light-dispute": "enugu-light-dispute",
+     "light-compensation": "enugu-light-compensation",
+     "light-reconnect": "enugu-light-reconnect",
+     "bill-review": "enugu-bill-review",
+     "bill-overcharge": "enugu-bill-overcharge",
+     "meter-test": "enugu-meter-test",
+     "light-company": "enugu-light-company",
+     "light-company-bill": "enugu-light-company-bill",
+     "light-refer": "enugu-light-refer",
+     "light-forum": "enugu-light-forum",
+     "light-appeal": "enugu-light-appeal"
+    }
+   },
+   {
+    "name": "Gombe",
+    "regulator": {
+     "name": "Gombe State Electricity Regulatory Commission",
+     "email": "info@goserc.gm.gov.ng",
+     "phone": "0803 314 1578",
+     "address": "Mohammed Aliyu Plaza, Gombe-Bauchi Express Road",
+     "website": "https://goserc.gm.gov.ng"
+    }
+   },
+   {
+    "name": "Imo",
+    "regulator": {
+     "name": "Imo State Electricity Regulatory Commission",
+     "phone": "0803 343 7594",
+     "address": "Electricity House, Concorde Boulevard, New Owerri",
+     "website": "https://iserc.com.ng"
+    }
+   },
+   {
+    "name": "Kogi",
+    "regulator": {
+     "name": "Kogi State Electricity Regulatory Commission",
+     "email": "info@kerc.kg.gov.ng",
+     "phone": "0912 426 7545",
+     "address": "Alheri Junction, along Crowther Memorial College, Lokoja",
+     "website": "https://kerc.kg.gov.ng"
+    },
+    "rules": {
+     "light-notice": "kogi-light-notice",
+     "light-no-notice": "kogi-light-no-notice",
+     "light-written": "kogi-light-written",
+     "light-paid": "kogi-light-paid",
+     "light-dispute": "kogi-light-dispute",
+     "light-compensation": "kogi-light-compensation",
+     "light-reconnect": "kogi-light-reconnect",
+     "bill-estimated": "kogi-bill-estimated",
+     "bill-review": "kogi-bill-review",
+     "bill-overcharge": "kogi-bill-overcharge",
+     "bill-refund-unmetered": "kogi-bill-refund-unmetered",
+     "meter-test": "kogi-meter-test",
+     "light-company": "kogi-light-company",
+     "light-company-bill": "kogi-light-company-bill",
+     "light-refer": "kogi-light-refer",
+     "light-forum": "kogi-light-forum",
+     "light-appeal": "kogi-light-appeal"
+    }
+   },
+   {
+    "name": "Lagos",
+    "regulator": {
+     "name": "Lagos State Electricity Regulatory Commission",
+     "email": "info@laserc.com.ng",
+     "phone": "0916 934 6145",
+     "address": "Block B, Lagos Revenue House, Alausa",
+     "website": "https://laserc.com.ng"
+    },
+    "note": "Lagos has published its own Retail Electricity Supply Code only as a draft, so we do not quote it."
+   },
+   {
+    "name": "Nasarawa",
+    "regulator": {
+     "name": "Nasarawa State Electricity Regulatory Commission",
+     "address": "Former Ministry of Health, opposite Federal Secretariat, Jos Road, Lafia",
+     "website": "https://naserc.na.gov.ng"
+    }
+   },
+   {
+    "name": "Niger",
+    "regulator": {
+     "name": "Niger State Electricity Regulatory Commission",
+     "email": "info@nserc.ni.gov.ng",
+     "phone": "0704 444 0453",
+     "address": "No 6 Nnamdi Azikiwe Road, Minna",
+     "website": "https://nserc.ni.gov.ng"
+    },
+    "note": "Niger State has published its own customer regulation only as a draft (August 2026), so we do not quote it."
+   },
+   {
+    "name": "Ogun",
+    "regulator": {
+     "name": "Ogun State Electricity Regulatory Commission",
+     "email": "ccu@ogserc.org.ng",
+     "phone": "0813 772 0058",
+     "address": "Floors 5 and 6, OPIC Towers, Oke-Ilewo, Abeokuta",
+     "website": "https://ogserc.org.ng"
+    },
+    "rules": {
+     "light-notice": "ogun-light-notice",
+     "light-no-notice": "ogun-light-no-notice",
+     "light-written": "ogun-light-written",
+     "light-paid": "ogun-light-paid",
+     "light-dispute": "ogun-light-dispute",
+     "light-compensation": "ogun-light-compensation",
+     "light-reconnect": "ogun-light-reconnect",
+     "bill-estimated": "ogun-bill-estimated",
+     "bill-review": "ogun-bill-review",
+     "bill-overcharge": "ogun-bill-overcharge",
+     "meter-test": "ogun-meter-test",
+     "light-company": "ogun-light-company",
+     "light-company-bill": "ogun-light-company-bill",
+     "light-refer": "ogun-light-refer",
+     "light-forum": "ogun-light-forum",
+     "light-appeal": "ogun-light-appeal"
+    }
+   },
+   {
+    "name": "Ondo",
+    "regulator": {
+     "name": "Ondo State Electricity Regulatory Bureau",
+     "email": "ondoserb@gmail.com",
+     "phone": "0807 095 6100",
+     "address": "5 Samuel Olukayode Street, Alagbaka, Akure",
+     "website": "https://oserb.ng"
+    }
+   },
+   {
+    "name": "Oyo",
+    "regulator": {
+     "name": "Oyo State Electricity Regulatory Commission"
+    }
+   },
+   {
+    "name": "Plateau",
+    "regulator": {
+     "name": "Plateau State Electricity Regulatory Commission",
+     "address": "Former Tati Hotel, Gada Biu, Jos"
+    }
+   }
   ],
   "source": "https://businessday.ng/news/article/nerc-hands-over-akwa-ibom-power-market-control-to-state-regulator/",
-  "note": "Reported on 19 August 2026 as states that regulate their own electricity market. Akwa Ibom's change runs to 17 February 2027."
+  "note": "Reported on 19 August 2026 as states that regulate their own electricity market. Akwa Ibom's change runs to 17 February 2027.",
+  "contacts": "https://nerc.gov.ng/resources/sercs/",
+  "contactsNote": "Contacts are from NERC's directory of state regulators, dated 14 July 2026, except Enugu's complaints email, which is from the regulator's own site."
  }
 }

@@ -7,7 +7,7 @@ import hashlib, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Letters the text recognition misread in the scanned electricity rules. Checked by eye on the page.
-OCR_FIXES = [(r"\bshail\b", "shall"), (r"\bbilis\b", "bills"), (r"\|", " "), (r"410,000", "N10,000")]
+OCR_FIXES = [(r"\bshail\b", "shall"), (r"\bbilis\b", "bills"), (r"\bbillto\b", "bill to"), (r"\|", " "), (r"410,000", "N10,000")]
 
 
 def tidy(text):
@@ -17,6 +17,8 @@ def tidy(text):
 
 def page_texts(doc, page):
     """The page as text, in both reading orders: tables read well in one and prose in the other."""
+    if doc.get("web"):  # A saved copy of the regulator's web page, as text. It has no page numbers.
+        return [tidy((ROOT / "sources" / doc["file"]).read_text())]
     if doc.get("scanned"):
         text = (ROOT / "sources" / doc["ocr"] / f"p{page:02d}.txt").read_text()
         for bad, good in OCR_FIXES:
@@ -41,14 +43,18 @@ def problems(book):
         if r["id"] in seen:
             found.append(f"{r['id']}: used twice")
         seen.add(r["id"])
-        pages = page_texts(docs[r["doc"]], r["page"])
+        pages = page_texts(docs[r["doc"]], r.get("page"))
         for part in r["quote"]:
             if not any(tidy(part) in p for p in pages):
-                found.append(f"{r['id']}: not on page {r['page']} of {r['doc']}: {part[:90]}")
+                found.append(f"{r['id']}: not on page {r.get('page', '-')} of {r['doc']}: {part[:90]}")
     for problem in book["problems"]:
         for rid in problem["rules"] + problem["next"]:
             if rid not in seen:
                 found.append(f"{problem['id']}: names a rule that does not exist: {rid}")
+    for state in book["stateRegulated"]["states"]:
+        for national, own in state.get("rules", {}).items():
+            if national not in seen or own not in seen:
+                found.append(f"{state['name']}: names a rule that does not exist: {national} or {own}")
     return found
 
 

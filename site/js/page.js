@@ -59,21 +59,35 @@ export class Page {
       const list = el("ul", "deadlines");
       for (const d of file.deadlines) {
         const rule = this.desk.receipt(d.rule);
-        const text = d.due ? (d.status === "passed" ? `Ended ${d.due}, ${d.daysLate} day${d.daysLate === 1 ? "" : "s"} ago` : d.status === "ends today" ? "Ends today" : `Ends ${d.due}`)
+        const text = d.kind ? (d.from ? (d.status === "you can go now" ? `You can go to the regulator now (since ${d.from})` : `You can go to the regulator from ${d.from}`) : "Add the date you complained to see this") : d.due ? (d.status === "passed" ? `Ended ${d.due}, ${d.daysLate} day${d.daysLate === 1 ? "" : "s"} ago` : d.status === "ends today" ? "Ends today" : `Ends ${d.due}`)
           : `Add the ${d.countedFrom === "incident" ? "date it happened" : "date you complained"} to see this`;
-        const item = el("li", d.status.replace(/ /g, "-")); item.append(el("strong", "", text), el("span", "", rule.plain)); list.append(item);
+        const item = el("li", d.status.replace(/ /g, "-")); item.append(el("strong", "", text), el("span", "", d.onlyIf ? `${rule.plain} This date is right only if ${d.onlyIf}.` : rule.plain)); list.append(item);
       }
       box.append(el("h3", "", "Time limits"), list);
     }
     for (const w of file.warnings) box.append(el("p", "warning", w));
-    box.append(el("h3", "", "What the rules say"), ...file.rights.map(Page.card), el("h3", "", "If they do not fix it"), ...file.nextSteps.map(Page.card));
+    const noted = new Set(); // A document's note is shown once, not under every quote.
+    const cards = (list) => list.map((r) => { const card = Page.card(noted.has(r.note) ? { ...r, note: "" } : r); noted.add(r.note); return card; });
+    box.append(el("h3", "", "What the rules say"), ...cards(file.rights), el("h3", "", "If they do not fix it"), ...cards(file.nextSteps));
+    if (file.regulator) box.append(Page.regulator(file.regulator, this.desk.book.stateRegulated));
     $("letter-box").hidden = false; $("letter").value = ""; $("copied").textContent = "";
     return file;
   }
 
+  static regulator(r, source) {
+    const card = el("article", "regulator"); card.append(el("h3", "", r.name));
+    const list = el("ul");
+    const add = (label, value, href) => { if (!value) return; const item = el("li", "", `${label}: `); const link = el(href ? "a" : "span", "", value); if (href) link.href = href; item.append(link); list.append(item); };
+    add("Phone", r.phone, r.phone && `tel:${r.phone.replace(/ /g, "")}`); add("Email", r.email, `mailto:${r.email}`); add("Address", r.address); add("Website", r.website, r.website);
+    if (list.childElementCount) card.append(list); else card.append(el("p", "", "NERC's directory lists no phone, email or address for this regulator yet."));
+    const from = el("a", "", "NERC's directory"); from.href = source.contacts;
+    const note = el("p", "note", `${source.contactsNote} See `); note.append(from, "."); card.append(note);
+    return card;
+  }
+
   static card(r) {
     const card = el("article", "receipt"); const quote = el("blockquote", "", r.quote); quote.cite = r.link;
-    const foot = el("footer"); const link = el("a", "", `${r.document}, ${r.clause}, page ${r.page}`);
+    const foot = el("footer"); const link = el("a", "", `${r.document}, ${r.where}`);
     Object.assign(link, { href: r.link, target: "_blank", rel: "noopener" });
     foot.append(el("span", "stamp", "Word for word"), el("span", "", `${r.issuer}, ${r.date}`), link);
     card.append(el("p", "plain", r.plain), quote, foot); if (r.note) card.append(el("p", "note", r.note));
