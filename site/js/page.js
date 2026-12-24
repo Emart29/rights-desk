@@ -6,9 +6,12 @@ const ICONS = {
   bank: "M4 9h24v15H4zM4 14h24M8 20h6",
   electricity: "M12 27h8M12.500 23.500c0-3-4.500-4.500-4.500-10a8 8 0 0 1 16 0c0 5.500-4.500 7-4.500 10zM17 9l-3 5h4l-3 5",
   telecom: "M10 3h12v26H10zM14 25h4M10 7h12",
+  loan: "M4 8h24v12H4zM16 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8 14h.01M24 14h.01M7 25h18",
+  shopping: "M6 11h20l2 17H4zM11 14V9a5 5 0 0 1 10 0v5",
+  police: "M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7zM16 11l1.500 3.500 3.500.300-2.700 2.300.900 3.500-3.200-2-3.200 2 .900-3.500-2.700-2.300 3.500-.300z",
 };
-const SECTORS = [["bank", "Bank"], ["electricity", "Light"], ["telecom", "Network"]];
-const ASKS = ["POS payment failed on 20 December but my bank debited me.", "NEPA cut my light in Lagos and I have paid. Wetin I fit do?", "MTN chop my airtime for no reason."];
+const SECTORS = [["bank", "Bank"], ["electricity", "Light"], ["telecom", "Network"], ["loan", "Loan app"], ["shopping", "Shopping"], ["police", "Police"]];
+const ASKS = ["POS payment failed on 20 December but my bank debited me.", "NEPA cut my light in Lagos and I have paid. Wetin I fit do?", "Loan app dey insult me to my contacts.", "Police arrested my brother over money he owes."];
 
 export class Page {
   static ready = Desk.load().then((desk) => new Page(desk));
@@ -72,6 +75,9 @@ export class Page {
     $("more").hidden = !problem;
     $("state-row").hidden = problem?.sector !== "electricity";
     if ($("state-row").hidden) $("state").value = "";
+    $("incident-label").textContent = problem?.when === "received" ? "Date you received it" : "Date it happened";
+    const form = this.desk.sectors.get(problem?.sector)?.form;
+    $("company-label").textContent = form?.label || "Who is it for?"; $("company").placeholder = form?.placeholder || "Bank, electricity company or network";
   }
 
   /** Open a case on the page. The form and the agents both come through here. */
@@ -88,8 +94,9 @@ export class Page {
     this.fields();
     $("state").value = file.state; $("incident").value = file.incidentDate; $("complained").value = file.complaintDate;
     box.append(el("h2", "", file.problem.title));
-    box.append(this.verdict(file));
-    for (const w of file.warnings) box.append(el("p", "warning", w));
+    const warnings = file.warnings.map((w) => el("p", "warning", w));
+    if (file.problem.sector === "police") box.append(warnings.shift()); // Safety comes before the law.
+    box.append(this.verdict(file), ...warnings);
     const noted = new Set(); // A document's note is shown once, not under every quote.
     const card = (r) => { const made = Page.card(noted.has(r.note) ? { ...r, note: "" } : r); noted.add(r.note); return made; };
     const fold = (r) => { const d = el("details", "rule"); d.append(el("summary", "", r.plain), card(r)); return d; };
@@ -99,7 +106,7 @@ export class Page {
     box.append(jump);
     if (others.length) box.append(el("h3", "", others.length === 1 ? "One more rule that helps you" : `${others.length} more rules that help you`), ...others.map(fold));
     if (file.nextSteps.length) box.append(el("h3", "", "If they do not fix it"), ...file.nextSteps.map(fold));
-    if (file.regulator) box.append(Page.regulator(file.regulator, this.desk.book.stateRegulated));
+    if (file.regulator) box.append(Page.regulator(file.regulator, file.regulator.source || { note: this.desk.book.stateRegulated.contactsNote, label: "NERC's directory", url: this.desk.book.stateRegulated.contacts }));
     $("letter-box").hidden = false; $("letter").value = ""; $("letter-out").hidden = true; $("copied").textContent = "";
     return file;
   }
@@ -110,25 +117,30 @@ export class Page {
     const dated = file.deadlines.filter((d) => d.due && !d.onlyIf);
     const late = dated.filter((d) => d.status === "passed").sort((a, b) => b.daysLate - a.daysLate)[0];
     const next = dated.filter((d) => d.status !== "passed").sort((a, b) => a.due.localeCompare(b.due))[0];
-    const missing = file.deadlines.find((d) => d.status === "date needed");
-    let big = "Here is what the rules give you";
+    const missing = file.deadlines.find((d) => d.status === "date needed" && !d.kind && !d.onlyIf && file.rights.some((r) => r.id === d.rule));
+    const mine = file.deadlines.find((d) => d.kind?.startsWith("last day"));
+    const happened = file.problem.when === "received" ? "You received it" : "It happened";
+    let big = file.problem.sector === "police" ? "What the police must do" : "Here is what the rules give you";
     if (late) { big = `They are ${late.daysLate} day${late.daysLate === 1 ? "" : "s"} late`; box.classList.add("late"); }
     else if (next) big = next.status === "ends today" ? "Their time ends today" : `They have until ${Desk.nice(next.due)}`;
+    else if (mine?.until) big = mine.status === "closed" ? `The ${mine.limit} to return it have passed` : `You can return it until ${Desk.nice(mine.until)}`;
+    else if (mine) big = `You have ${mine.limit} to return it`;
     else if (missing) big = `They have ${missing.limit}`;
     box.append(el("p", "big", big));
     const days = [];
-    if (file.incidentDate) days.push([file.incidentDate, "", "It happened"]);
+    if (file.incidentDate) days.push([file.incidentDate, "", happened]);
     if (file.complaintDate) days.push([file.complaintDate, "", "You complained"]);
     days.push([file.today, "today", "Today"]);
     for (const d of file.deadlines) {
       const rule = this.desk.receipt(d.rule).plain;
-      if (d.kind && d.from) days.push([d.from, d.status === "not yet" ? "" : "open", d.status === "not yet" ? "From here you can go to the regulator" : "You can go to the regulator now"]);
+      if (d.until) days.push([d.until, d.status === "closed" ? "passed" : "open", "Last day to return faulty goods under this rule"]);
+      else if (d.kind && d.from) days.push([d.from, d.status === "not yet" ? "" : "open", d.status === "not yet" ? "From here you can go to the regulator" : "You can go to the regulator now"]);
       else if (d.due) days.push([d.due, d.status === "passed" && !d.onlyIf ? "passed" : "", d.onlyIf ? `${rule} This date is right only if ${d.onlyIf}.` : rule]);
     }
     days.sort((a, b) => a[0].localeCompare(b[0]));
     const list = el("ol", "days");
     for (const [date, kind, text] of days) { const item = el("li", kind); item.append(el("strong", "", Desk.nice(date)), el("span", "", text)); list.append(item); }
-    const wanted = [...new Set(file.deadlines.filter((d) => d.status === "date needed").map((d) => (d.countedFrom === "incident" ? "the date it happened" : "the date you complained")))];
+    const wanted = [...new Set(file.deadlines.filter((d) => d.status === "date needed").map((d) => (d.countedFrom === "incident" ? `the date ${happened[0].toLowerCase()}${happened.slice(1)}` : "the date you complained")))];
     if (wanted.length) list.append(el("li", "ask", `Add ${wanted.join(" and ")} to see ${file.deadlines.some((d) => d.due) ? "the other" : "the"} time limits.`));
     if (list.children.length > 1) box.append(list);
     return box;
@@ -144,8 +156,8 @@ export class Page {
     if (buttons.children.length) card.append(buttons);
     if (r.address) card.append(el("p", "", r.address));
     if (!buttons.children.length && !r.address) card.append(el("p", "", "NERC's directory lists no phone, email or address for this regulator yet."));
-    const from = el("a", "", "NERC's directory"); from.href = source.contacts;
-    const note = el("p", "note", `${source.contactsNote} See `); note.append(from, "."); card.append(note);
+    const from = el("a", "", source.label); from.href = source.url;
+    const note = el("p", "note", `${source.note} See `); note.append(from, "."); card.append(note);
     return card;
   }
 

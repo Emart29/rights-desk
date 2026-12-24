@@ -100,6 +100,51 @@
    "url": "https://ogserc.org.ng/consumer-complaint",
    "note": "These words come from the regulator's own summary page. We did not find the full Regulations published there. Where the two differ, the Regulations apply.",
    "sha256": "35b7afc2a87eb785db39213ee116e2e05b2d6d797fc5a521674ddf6d1de539bc"
+  },
+  {
+   "id": "fccpa-2018",
+   "issuer": "National Assembly",
+   "title": "Federal Competition and Consumer Protection Act 2018",
+   "date": "gazetted 1 February 2019",
+   "file": "fccpa-2018-pages.pdf",
+   "url": "https://fccpc.gov.ng/wp-content/uploads/2022/07/FCCPA-2018.pdf",
+   "scanned": true,
+   "ocr": "fccpa-2018-ocr",
+   "originalSha256": "aa942cdef860387e8f984de52666e5683d12d6e2813cb47b10335e0bf82a07f5",
+   "sha256": "b387bdc8866ef286c8d7f6c38a816b993722c6c9f969712e14ca01fd1502390d"
+  },
+  {
+   "id": "fccpc-lending-2025",
+   "issuer": "Federal Competition and Consumer Protection Commission",
+   "title": "Digital, Electronic, Online, or Non-Traditional Consumer Lending Regulations, 2025",
+   "date": "gazetted 24 July 2025",
+   "file": "fccpc-lending-2025.pdf",
+   "url": "https://fccpc.gov.ng/wp-content/uploads/2025/11/Digital-Electronic-Online-or-Non-Traditional-Consumer-Lending-Regulations-2025.pdf",
+   "note": "Published in Gazette No. 125. The Commission's own copy, linked here, leaves the gazette number blank. A court order paused these rules in April 2026, and the Federal High Court upheld them on 20 July 2026.",
+   "sha256": "88a7d28752d716077479f53ef507143f8e03674e135928863518a2744ead442e"
+  },
+  {
+   "id": "police-act-2020",
+   "issuer": "National Assembly",
+   "title": "Nigeria Police Act, 2020",
+   "date": "September 2020",
+   "file": "police-act-2020-pages.pdf",
+   "url": "https://placng.org/i/wp-content/uploads/2020/09/Police-Act-2020.pdf",
+   "scanned": true,
+   "ocr": "police-act-2020-ocr",
+   "originalSha256": "2f648787b270ad43de127a516fc4d4ec07b9bb618d0f018e143c85972a5f21cd",
+   "note": "We found no copy on a government website, so this one is from PLAC, a Nigerian group that publishes laws. We compared the quoted words with a copy of the printed gazette. A change to the Constitution signed on 8 December 2026 allows state police, so new police laws may follow.",
+   "sha256": "887fd9d534402af135c267fac029f278d1b1e24ce3923cde49176853da4e1e7a"
+  },
+  {
+   "id": "constitution-1999",
+   "issuer": "Federal Republic of Nigeria",
+   "title": "Constitution of the Federal Republic of Nigeria 1999",
+   "date": "with changes to 2011",
+   "file": "constitution-1999.pdf",
+   "url": "https://www.constituteproject.org/constitution/Nigeria_2011.pdf",
+   "note": "This copy is from the Constitute Project. The Constitution has been changed since 2011. We found no change to the sections quoted here.",
+   "sha256": "e3197781baa29975ce7fd84a85d60b68b3adff2bea1c232d08f2a8def0275776"
   }
  ],
  "rules": [
@@ -1289,6 +1334,622 @@
    "quote": [
     "You may appeal to OGSERC within ten working days of the decision."
    ]
+  },
+  {
+   "id": "shop-return",
+   "doc": "fccpa-2018",
+   "clause": "132(2)",
+   "page": 72,
+   "plain": "Faulty goods: you can return them within three months of delivery at the seller's cost. The seller must repair, replace or refund.",
+   "quote": [
+    "Within three months after the delivery of any goods to a consumer, the consumer may return the goods to the undertaking that supplied those goods, without penalty and at the undertaking's risk and expense",
+    "the undertaking shall either repair or replace the failed, unsafe or defective goods or refund to the consumer the price paid by the consumer for the goods."
+   ],
+   "window": {
+    "amount": 3,
+    "unit": "months",
+    "start": "incident"
+   }
+  },
+  {
+   "id": "shop-quality",
+   "doc": "fccpa-2018",
+   "clause": "131(1)(b)",
+   "page": 72,
+   "plain": "What you buy must be of good quality, work properly and have no defects.",
+   "quote": [
+    "Every consumer has a right to receive goods that",
+    "are of good quality, in good working order and free of defects"
+   ]
+  },
+  {
+   "id": "shop-proof",
+   "doc": "fccpa-2018",
+   "clause": "145",
+   "page": 77,
+   "plain": "If you say it is faulty, it is the seller who must prove it is not.",
+   "quote": [
+    "Where it is alleged that goods or services are defective, the onus of proof shall lie on the undertaking that supplied the goods or services."
+   ]
+  },
+  {
+   "id": "shop-waiver",
+   "doc": "fccpa-2018",
+   "clause": "129(1)(b)(i)",
+   "page": 70,
+   "plain": "A seller cannot use a sign or term such as \"no refund\" to take away your right to return faulty goods.",
+   "quote": [
+    "An undertaking shall not make a transaction or agreement subject to any term or condition if",
+    "it directly or indirectly purports to",
+    "waive or deprive a consumer of a right to return defective goods or any right set out in this Act"
+   ]
+  },
+  {
+   "id": "shop-void",
+   "doc": "fccpa-2018",
+   "clause": "129(2)",
+   "page": 71,
+   "plain": "A term or notice that breaks this rule has no effect.",
+   "quote": [
+    "A purported transaction or agreement, provision, term or condition of a transaction or agreement, or notice to which a transaction or agreement is purported to be subject, is void to the extent that it contravenes the provisions of this section."
+   ]
+  },
+  {
+   "id": "shop-not-as-shown",
+   "doc": "fccpa-2018",
+   "clause": "122(b)",
+   "page": 66,
+   "plain": "If you could not check it before delivery and it is not what was described, reject it within a reasonable time and get a full refund.",
+   "quote": [
+    "the consumer may return goods to the supplier and receive a full refund of any consideration paid for those goods",
+    "goods that the consumer did not have an opportunity to examine before delivery, and the consumer has rejected delivery of the goods within a reasonable time after delivery to the consumer for the reason that the goods do not correspond with description, sample"
+   ]
+  },
+  {
+   "id": "shop-description",
+   "doc": "fccpa-2018",
+   "clause": "121(3)",
+   "page": 66,
+   "plain": "Goods bought from a description or sample must match it.",
+   "quote": [
+    "the goods delivered to the consumer shall in all material respects and characteristics, correspond to that which an ordinary alert consumer would have been entitled to expect based on the description"
+   ]
+  },
+  {
+   "id": "shop-price",
+   "doc": "fccpa-2018",
+   "clause": "115(3)",
+   "page": 63,
+   "plain": "They cannot make you pay more than the price on display.",
+   "quote": [
+    "An undertaking shall not require a consumer to pay a price for any goods or services higher than the displayed price for those goods or services"
+   ]
+  },
+  {
+   "id": "shop-show-price",
+   "doc": "fccpa-2018",
+   "clause": "115(1)",
+   "page": 63,
+   "plain": "Goods and services on sale must show their price.",
+   "quote": [
+    "An undertaking shall not display any goods or services for sale without adequately displaying to the consumer a price of those goods or services."
+   ]
+  },
+  {
+   "id": "shop-cancel",
+   "doc": "fccpa-2018",
+   "clause": "120(1)",
+   "page": 65,
+   "plain": "You can cancel a booking or order. They may keep only a reasonable charge.",
+   "quote": [
+    "A consumer shall have the right to cancel any advance booking, reservation or order for any goods or services, subject to a reasonable charge for cancellation of the order or reservation by the supplier or service provider."
+   ]
+  },
+  {
+   "id": "shop-cancel-fee",
+   "doc": "fccpa-2018",
+   "clause": "120(2)",
+   "page": 65,
+   "plain": "A cancellation charge is too much if it is more than a fair amount.",
+   "quote": [
+    "a charge is unreasonable if it exceeds a fair amount in the circumstances"
+   ]
+  },
+  {
+   "id": "shop-cancel-death",
+   "doc": "fccpa-2018",
+   "clause": "120(3)",
+   "page": 65,
+   "plain": "No cancellation fee if the person the booking was for has died or is in hospital.",
+   "quote": [
+    "A supplier or service provider may not impose any cancellation fee in respect of a booking, reservation or order if the consumer is unable to honour the booking, reservation or order because of the death or hospitalisation of the person for whom"
+   ]
+  },
+  {
+   "id": "shop-service-fix",
+   "doc": "fccpa-2018",
+   "clause": "130(2)",
+   "page": 72,
+   "plain": "Work done badly: you can ask them to put it right or refund a fair part of the price.",
+   "quote": [
+    "Where an undertaking fails to perform a service to the standards contemplated in subsection (1), the consumer may require the undertaking to",
+    "remedy any defect in the quality of the services performed or goods supplied",
+    "refund to the consumer a reasonable portion of the price paid for the services performed and goods supplied"
+   ]
+  },
+  {
+   "id": "shop-service-time",
+   "doc": "fccpa-2018",
+   "clause": "130(1)(a)",
+   "page": 71,
+   "plain": "Work you pay for must be done on time, and they must tell you early about a delay they cannot avoid.",
+   "quote": [
+    "the timely performance and completion of those services, and timely notice of any unavoidable delay in the performance of the services"
+   ]
+  },
+  {
+   "id": "shop-service-quality",
+   "doc": "fccpa-2018",
+   "clause": "130(1)(b)",
+   "page": 71,
+   "plain": "Work you pay for must be done to a reasonable standard.",
+   "quote": [
+    "performance of the services in a manner and quality that reasonable persons are generally entitled to expect"
+   ]
+  },
+  {
+   "id": "shop-service-property",
+   "doc": "fccpa-2018",
+   "clause": "130(1)(d)",
+   "page": 71,
+   "plain": "If you hand something over for repair, it must come back in at least as good a condition.",
+   "quote": [
+    "the return of any property or control over any property of the consumer in at least as good a condition as it was when the consumer made it available to the undertaking"
+   ]
+  },
+  {
+   "id": "shop-complain",
+   "doc": "fccpa-2018",
+   "clause": "146(1)",
+   "page": 77,
+   "plain": "You can complain to the seller, to the regulator for that industry, or straight to the Commission (FCCPC).",
+   "quote": [
+    "A consumer may seek to enforce any right under this Act, a transaction or agreement, or otherwise resolve any dispute with an undertaking that supplied the goods or services to the consumer by",
+    "referring the matter directly to the undertaking that supplied the goods or services",
+    "filing a complaint directly with the Commission."
+   ]
+  },
+  {
+   "id": "shop-court",
+   "doc": "fccpa-2018",
+   "clause": "146(2)",
+   "page": 77,
+   "plain": "You can also go straight to court.",
+   "quote": [
+    "an aggrieved consumer can directly approach a court with appropriate jurisdiction to seek redress."
+   ]
+  },
+  {
+   "id": "loan-harass",
+   "doc": "fccpa-2018",
+   "clause": "124(1)",
+   "page": 68,
+   "plain": "No business, or anyone collecting for it, may use force, pressure or harassment against you or anyone else.",
+   "quote": [
+    "An undertaking or any person acting on its behalf shall not use physical force, coercion, undue influence or pressure, harassment, unfair tactics or any other similar conduct against any person in connection with",
+    "demand for, or collection of, payment for goods or services by a consumer"
+   ]
+  },
+  {
+   "id": "loan-contacts",
+   "doc": "fccpc-lending-2025",
+   "clause": "Schedule 1, Form 001, item 15",
+   "page": 23,
+   "plain": "To register, a lender must confirm that its app will not reach your call logs, contacts or photos.",
+   "quote": [
+    "Confirm that the Apps to be deployed are not designed to and will not have access to consumer call logs, contacts and photos/gallery"
+   ]
+  },
+  {
+   "id": "loan-privacy",
+   "doc": "fccpc-lending-2025",
+   "clause": "21(a)",
+   "page": 17,
+   "plain": "The lender must follow the data protection law.",
+   "quote": [
+    "the Lender/Service Provider shall comply with the requirements of the Nigeria Data Protection Act, 2023"
+   ]
+  },
+  {
+   "id": "loan-disclose",
+   "doc": "fccpc-lending-2025",
+   "clause": "17(a)",
+   "page": 14,
+   "plain": "They must show you the interest, repayment terms and every fee before you take the loan.",
+   "quote": [
+    "are fully disclosed to consumers before any transaction is completed",
+    "in clear, legible and simple English Language comprehensible to the average consumer"
+   ]
+  },
+  {
+   "id": "loan-change",
+   "doc": "fccpc-lending-2025",
+   "clause": "18(a)(i)",
+   "page": 15,
+   "plain": "They can change the interest or fees only if your loan agreement says so.",
+   "quote": [
+    "ensure that variations to contracts (and in any case, terms and conditions) including interest rate, fees or charges are only made if expressly provided for in the terms and conditions of the Consumer Lending Contract/Agreement"
+   ]
+  },
+  {
+   "id": "loan-extra-fees",
+   "doc": "fccpc-lending-2025",
+   "clause": "19(f)",
+   "page": 16,
+   "plain": "No fees for products or services you did not ask for.",
+   "quote": [
+    "not charge fees for issuance and renewal of products and Services which have not been requested by the consumer"
+   ]
+  },
+  {
+   "id": "loan-opt-in",
+   "doc": "fccpc-lending-2025",
+   "clause": "19(h)",
+   "page": 16,
+   "plain": "No loan without your clear request. Automatic lending is banned.",
+   "quote": [
+    "Consumers shall actively request and consent to the use and utilisation of the Services; automatic or pre-authorized lending is strictly prohibited"
+   ]
+  },
+  {
+   "id": "loan-statement",
+   "doc": "fccpc-lending-2025",
+   "clause": "21(b)",
+   "page": 17,
+   "plain": "They must give you a statement of your loan history within 24 hours of your request.",
+   "quote": [
+    "every consumer shall be entitled to request and obtain a statement containing a statement or history of utilisation of the Services within 24 (twenty-four) hours from the consumer’s demand"
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "request",
+    "onlyIf": "you asked for your loan statement on the day you complained"
+   }
+  },
+  {
+   "id": "loan-answer",
+   "doc": "fccpc-lending-2025",
+   "clause": "22(d)",
+   "page": 17,
+   "plain": "They must settle your complaint within 24 hours, and never later than 48 hours.",
+   "quote": [
+    "ensure that consumer complaints are addressed and resolved within 24 (twenty-four) hours from the receipt of such complaints.",
+    "which shall not in any case exceed 48 (forty-eight) hours from the receipt of the consumer’s complaints."
+   ],
+   "deadline": {
+    "amount": 48,
+    "unit": "hours",
+    "start": "complaint"
+   }
+  },
+  {
+   "id": "loan-channel",
+   "doc": "fccpc-lending-2025",
+   "clause": "19(c)",
+   "page": 16,
+   "plain": "They must show you a way to complain, with phone numbers and email addresses.",
+   "quote": [
+    "shall place on its website and/or platform a consumer complaint channel including but not limited to telephone numbers and email addresses"
+   ]
+  },
+  {
+   "id": "loan-to-fccpc",
+   "doc": "fccpc-lending-2025",
+   "clause": "26(2)",
+   "page": 19,
+   "plain": "You can report the lender to the Commission (FCCPC) by email.",
+   "quote": [
+    "Consumers may report any dispute or complaints in relation to the service to lenderstaskforce@fccpc.gov.ng or such other complaint resolution window on the Commission’s website."
+   ]
+  },
+  {
+   "id": "loan-penalty",
+   "doc": "fccpc-lending-2025",
+   "clause": "27(1)",
+   "page": 19,
+   "plain": "A lender that breaks these rules can be fined, suspended or removed from the register.",
+   "quote": [
+    "shall be liable to sanctions, which may include fines, suspension of operations, or delisting of their registration, or revocation of approval."
+   ]
+  },
+  {
+   "id": "police-reason",
+   "doc": "police-act-2020",
+   "clause": "35(1)",
+   "page": 17,
+   "plain": "They must tell you why you are being arrested, at once, unless you were caught in the act, chased straight after it, or had escaped.",
+   "quote": [
+    "the police officer or other person making the arrest shall inform the suspect",
+    "immediately of the reason for the arrest."
+   ],
+   "endPage": 18
+  },
+  {
+   "id": "police-silent",
+   "doc": "police-act-2020",
+   "clause": "35(2)(a)",
+   "page": 18,
+   "plain": "They must tell you that you can stay silent until you have spoken to a lawyer or someone you choose.",
+   "quote": [
+    "shall inform the suspect of his rights to",
+    "remain silent or avoid answering any question until after consultation with a legal practitioner or any other person of his own choice"
+   ]
+  },
+  {
+   "id": "police-lawyer",
+   "doc": "police-act-2020",
+   "clause": "35(2)(b)",
+   "page": 18,
+   "plain": "You can speak to a lawyer before you write or sign any statement.",
+   "quote": [
+    "consult a legal practitioner of his choice before making, endorsing or writing any statement or answering any question put to him after arrest"
+   ]
+  },
+  {
+   "id": "police-legal-aid",
+   "doc": "police-act-2020",
+   "clause": "35(2)(c)",
+   "page": 18,
+   "plain": "You may be able to get a free lawyer from the Legal Aid Council.",
+   "quote": [
+    "free legal representation by the Legal Aid Council of Nigeria or other organisations, where applicable."
+   ]
+  },
+  {
+   "id": "police-family",
+   "doc": "police-act-2020",
+   "clause": "35(3)",
+   "page": 18,
+   "plain": "They must tell your family about the arrest, at no cost to you.",
+   "quote": [
+    "The authority having custody of the suspect shall notify the next-of-kin or relative of the suspect of the arrest at no cost to the suspect."
+   ]
+  },
+  {
+   "id": "police-writing",
+   "doc": "constitution-1999",
+   "clause": "35(3)",
+   "page": 19,
+   "plain": "The reasons must be given in writing within 24 hours, in a language you understand.",
+   "quote": [
+    "Any person who is arrested or detained shall be informed in writing within twenty-four hours (and in a language that he understands) of the facts and grounds for his arrest or detention."
+   ],
+   "deadline": {
+    "amount": 24,
+    "unit": "hours",
+    "start": "incident",
+    "onlyIf": "the person was still being held then"
+   }
+  },
+  {
+   "id": "police-court-day",
+   "doc": "constitution-1999",
+   "clause": "35(4) and (5)",
+   "page": 19,
+   "plain": "They must take a suspect to court within a reasonable time: one day if a court is within 40 kilometres, otherwise two days or what a court finds reasonable.",
+   "quote": [
+    "shall be brought before a court of law within a reasonable time",
+    "in the case of an arrest or detention in any place where there is a court of competent jurisdiction within a radius of forty kilometres, a period of one day"
+   ],
+   "deadline": {
+    "amount": 1,
+    "unit": "days",
+    "start": "incident",
+    "onlyIf": "the person was still being held then, a court is within 40 kilometres, and the offence is not one punishable with death"
+   }
+  },
+  {
+   "id": "police-debt",
+   "doc": "police-act-2020",
+   "clause": "32(2)",
+   "page": 17,
+   "plain": "Police cannot arrest you just because you owe money or broke an agreement.",
+   "quote": [
+    "A person shall not be arrested merely on a civil wrong or breach of contract."
+   ]
+  },
+  {
+   "id": "police-instead",
+   "doc": "police-act-2020",
+   "clause": "36",
+   "page": 18,
+   "plain": "Police cannot arrest you in place of someone else, such as a relative.",
+   "quote": [
+    "A person shall not be arrested in place of a suspect."
+   ]
+  },
+  {
+   "id": "police-bail",
+   "doc": "police-act-2020",
+   "clause": "62(1)",
+   "page": 29,
+   "plain": "If they cannot take you to court within 24 hours, the officer in charge should look into the case and release you on bail, unless the offence is punishable with death.",
+   "quote": [
+    "an officer in charge of a police station shall inquire into the case and release the suspect arrested on bail",
+    "where it will not be practicable to bring the suspect before a court having jurisdiction with respect to the offence alleged, within 24 hours after the arrest."
+   ]
+  },
+  {
+   "id": "police-bail-terms",
+   "doc": "police-act-2020",
+   "clause": "62(2)",
+   "page": 29,
+   "plain": "Bail is a signed promise to come back, with or without someone to stand for you. It names a reasonable amount of money.",
+   "quote": [
+    "shall release the suspect on bail on his entering into a recognisance with or without sureties for a reasonable amount of money to appear before the court or at the police station"
+   ]
+  },
+  {
+   "id": "police-apply-court",
+   "doc": "police-act-2020",
+   "clause": "64(1)",
+   "page": 29,
+   "plain": "Still held after 24 hours without bail? Someone can apply to a court for you, unless the offence is punishable with death.",
+   "quote": [
+    "Where a suspect taken into custody in respect of a non-capital offence is not released on bail after 24 hours, a court having jurisdiction with respect to the offence may be",
+    "notified by application on behalf of the suspect."
+   ],
+   "endPage": 30
+  },
+  {
+   "id": "police-search-name",
+   "doc": "police-act-2020",
+   "clause": "50(3)",
+   "page": 23,
+   "plain": "Before a search, the officer must give their name and station, what they are looking for, and why.",
+   "quote": [
+    "Before any search of a detained person or vehicle may take place, the officer shall give the person to be searched or in charge of the vehicle",
+    "his name and the name of the police station to which he is attached",
+    "the object of the search",
+    "his grounds or authorisation for undertaking the search."
+   ]
+  },
+  {
+   "id": "police-search-uniform",
+   "doc": "police-act-2020",
+   "clause": "50(4)",
+   "page": 23,
+   "plain": "An officer who stops and searches you must be in uniform or show a valid police identity card.",
+   "quote": [
+    "to exercise the power to stop and search, he shall be in uniform or wear visibly a valid police identity card."
+   ]
+  },
+  {
+   "id": "police-search-reason",
+   "doc": "police-act-2020",
+   "clause": "50(2)",
+   "page": 23,
+   "plain": "If you have a satisfactory explanation that makes a search unnecessary, they may not search you.",
+   "quote": [
+    "If the person to be searched has a satisfactory explanation which makes a search unnecessary or other circumstances come to the attention of the police officer that make the search unnecessary, no search may take place."
+   ]
+  },
+  {
+   "id": "police-search-public",
+   "doc": "police-act-2020",
+   "clause": "51(5)",
+   "page": 23,
+   "plain": "In public they may check only your outer clothing.",
+   "quote": [
+    "Searches in public shall be restricted to superficial examination of outer clothing."
+   ]
+  },
+  {
+   "id": "police-search-private",
+   "doc": "police-act-2020",
+   "clause": "51(6)(a)",
+   "page": 23,
+   "plain": "A deeper search must be out of public view and by an officer of the same sex.",
+   "quote": [
+    "shall be done out of public view and by an officer of the same sex with the person being searched"
+   ]
+  },
+  {
+   "id": "privacy",
+   "doc": "constitution-1999",
+   "clause": "37",
+   "page": 21,
+   "plain": "The Constitution protects the privacy of your home, messages and phone conversations. Other laws can limit this.",
+   "quote": [
+    "The privacy of citizens, their homes, correspondence, telephone conversations and telegraphic communications is hereby guaranteed and protected."
+   ]
+  },
+  {
+   "id": "police-list",
+   "doc": "police-act-2020",
+   "clause": "46(1)",
+   "page": 21,
+   "plain": "When they arrest you, they must list everything they take from you.",
+   "quote": [
+    "shall immediately record information about the arrested suspect and an inventory of all items or property recovered from the suspect."
+   ]
+  },
+  {
+   "id": "police-list-copy",
+   "doc": "police-act-2020",
+   "clause": "46(3)",
+   "page": 21,
+   "plain": "You, your lawyer or someone you choose must get a copy of that list.",
+   "quote": [
+    "The arrested suspect, his legal practitioner or such other person, as the arrested suspect may direct, shall be given a copy of the inventory."
+   ]
+  },
+  {
+   "id": "police-release-things",
+   "doc": "police-act-2020",
+   "clause": "46(4)",
+   "page": 21,
+   "plain": "You can ask for your things back on bond before the case goes to court.",
+   "quote": [
+    "a police officer may, upon request by either the owner of the property or parties having interest in the property, release such property on bond"
+   ]
+  },
+  {
+   "id": "police-no-torture",
+   "doc": "police-act-2020",
+   "clause": "37(b)",
+   "page": 18,
+   "plain": "They must not beat, torture or degrade you.",
+   "quote": [
+    "not be subjected to any form of torture, cruel, inhuman or degrading treatment."
+   ]
+  },
+  {
+   "id": "no-torture",
+   "doc": "constitution-1999",
+   "clause": "34(1)(a)",
+   "page": 18,
+   "plain": "The Constitution bans torture and degrading treatment of anyone.",
+   "quote": [
+    "no person shall be subject to torture or to inhuman or degrading treatment"
+   ]
+  },
+  {
+   "id": "police-compensation",
+   "doc": "constitution-1999",
+   "clause": "35(6)",
+   "page": 19,
+   "plain": "Someone arrested or held against the law is entitled to compensation and a public apology.",
+   "quote": [
+    "Any person who is unlawfully arrested or detained shall be entitled to compensation and public apology from the appropriate authority or person"
+   ]
+  },
+  {
+   "id": "police-unit",
+   "doc": "police-act-2020",
+   "clause": "133(1)(a)",
+   "page": 50,
+   "plain": "You can report misconduct to the Police Complaints Response Unit. There is one in every state.",
+   "quote": [
+    "The Unit shall receive",
+    "complaint or information of police officers misconduct from the public"
+   ]
+  },
+  {
+   "id": "police-unit-report",
+   "doc": "police-act-2020",
+   "clause": "133(5)",
+   "page": 50,
+   "plain": "The findings on your complaint should reach that unit within 21 days of your complaint.",
+   "quote": [
+    "the appropriate investigative unit shall make available a copy of its findings or investigation report to the Unit within 21 days from the day the complaint was made."
+   ],
+   "deadline": {
+    "amount": 21,
+    "unit": "days",
+    "start": "complaint"
+   }
   }
  ],
  "problems": [
@@ -1504,6 +2165,358 @@
     "complaint date"
    ],
    "gap": "A joint Central Bank and NCC plan for refunds within 30 seconds was published as a draft in 2026. We found no final version, so we do not quote it as a rule."
+  },
+  {
+   "id": "loan-harass",
+   "sector": "loan",
+   "title": "A loan app is harassing me or my contacts",
+   "rules": [
+    "loan-harass",
+    "loan-contacts",
+    "loan-privacy"
+   ],
+   "next": [
+    "loan-answer",
+    "loan-to-fccpc",
+    "loan-penalty",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "loan-charges",
+   "sector": "loan",
+   "title": "The loan cost more than they told me",
+   "rules": [
+    "loan-disclose",
+    "loan-change",
+    "loan-extra-fees",
+    "loan-statement"
+   ],
+   "next": [
+    "loan-answer",
+    "loan-to-fccpc",
+    "loan-penalty",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "loan-unasked",
+   "sector": "loan",
+   "title": "They gave me a loan I did not ask for",
+   "rules": [
+    "loan-opt-in",
+    "loan-extra-fees",
+    "loan-statement"
+   ],
+   "next": [
+    "loan-answer",
+    "loan-to-fccpc",
+    "loan-penalty",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "loan-ignored",
+   "sector": "loan",
+   "title": "The lender is ignoring my complaint",
+   "rules": [
+    "loan-answer",
+    "loan-channel",
+    "loan-statement"
+   ],
+   "next": [
+    "loan-to-fccpc",
+    "loan-penalty",
+    "shop-court"
+   ],
+   "ask": [
+    "complaint date"
+   ]
+  },
+  {
+   "id": "shop-faulty",
+   "sector": "shopping",
+   "title": "What I bought is faulty",
+   "rules": [
+    "shop-return",
+    "shop-quality",
+    "shop-proof",
+    "shop-waiver"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "date received"
+   ],
+   "when": "received"
+  },
+  {
+   "id": "shop-different",
+   "sector": "shopping",
+   "title": "What came is not what I ordered",
+   "rules": [
+    "shop-not-as-shown",
+    "shop-description",
+    "shop-waiver"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "date received"
+   ],
+   "gap": "The law says to reject it within a reasonable time, without giving a number of days. Tell the seller as soon as you can.",
+   "when": "received"
+  },
+  {
+   "id": "shop-no-refund",
+   "sector": "shopping",
+   "title": "The seller says \"no refund after payment\"",
+   "rules": [
+    "shop-waiver",
+    "shop-void",
+    "shop-return",
+    "shop-not-as-shown"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "date received"
+   ],
+   "gap": "We found no rule that gives a refund only because you changed your mind about something you have already received.",
+   "when": "received"
+  },
+  {
+   "id": "shop-undelivered",
+   "sector": "shopping",
+   "title": "I paid but nothing was delivered, or I want to cancel",
+   "rules": [
+    "shop-cancel",
+    "shop-cancel-fee",
+    "shop-cancel-death"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ],
+   "gap": "We found no rule that sets a number of days for delivery. If the seller has disappeared, it may be fraud: tell your bank at once and report it to the police."
+  },
+  {
+   "id": "shop-price",
+   "sector": "shopping",
+   "title": "They charged me more than the price shown",
+   "rules": [
+    "shop-price",
+    "shop-show-price"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "shop-service",
+   "sector": "shopping",
+   "title": "I paid for work or a repair and it was done badly",
+   "rules": [
+    "shop-service-fix",
+    "shop-service-quality",
+    "shop-service-time",
+    "shop-service-property"
+   ],
+   "next": [
+    "shop-complain",
+    "shop-court"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "police-arrest",
+   "sector": "police",
+   "title": "Police arrested me or someone I know",
+   "rules": [
+    "police-reason",
+    "police-silent",
+    "police-lawyer",
+    "police-family",
+    "police-writing",
+    "police-court-day",
+    "police-bail"
+   ],
+   "next": [
+    "police-apply-court",
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "police-debt",
+   "sector": "police",
+   "title": "Police arrested me over money I owe",
+   "rules": [
+    "police-debt",
+    "police-reason",
+    "police-lawyer",
+    "police-court-day",
+    "police-bail"
+   ],
+   "next": [
+    "police-apply-court",
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ],
+   "gap": "The Act says \"merely\". If the police also suspect a crime such as fraud, they can still arrest."
+  },
+  {
+   "id": "police-instead",
+   "sector": "police",
+   "title": "Police arrested me in place of someone else",
+   "rules": [
+    "police-instead",
+    "police-reason",
+    "police-lawyer",
+    "police-family",
+    "police-court-day"
+   ],
+   "next": [
+    "police-apply-court",
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "police-bail",
+   "sector": "police",
+   "title": "Police are holding someone or asking for bail money",
+   "rules": [
+    "police-bail",
+    "police-bail-terms",
+    "police-writing",
+    "police-court-day",
+    "police-family"
+   ],
+   "next": [
+    "police-apply-court",
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ],
+   "gap": "The police themselves tell people not to pay for bail. We did not find the words \"bail is free\" in these laws, so we do not quote them as law. If an officer asks for money, report it to the Police Complaints Response Unit."
+  },
+  {
+   "id": "police-search",
+   "sector": "police",
+   "title": "Police stopped and searched me or my phone",
+   "rules": [
+    "police-search-name",
+    "police-search-uniform",
+    "police-search-reason",
+    "police-search-public",
+    "police-search-private",
+    "privacy"
+   ],
+   "next": [
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ],
+   "gap": "We found no section of the Police Act that mentions searching what is on your phone. Ask a lawyer about your own case."
+  },
+  {
+   "id": "police-property",
+   "sector": "police",
+   "title": "Police took my things",
+   "rules": [
+    "police-list",
+    "police-list-copy",
+    "police-release-things"
+   ],
+   "next": [
+    "police-unit",
+    "police-unit-report",
+    "police-compensation",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ]
+  },
+  {
+   "id": "police-beaten",
+   "sector": "police",
+   "title": "Police beat or mistreated me",
+   "rules": [
+    "police-no-torture",
+    "no-torture",
+    "police-compensation"
+   ],
+   "next": [
+    "police-unit",
+    "police-unit-report",
+    "police-legal-aid"
+   ],
+   "ask": [
+    "incident date",
+    "complaint date"
+   ],
+   "gap": "Get medical help first, and keep the hospital report and photos."
   }
  ],
  "stateRegulated": {
@@ -1740,5 +2753,85 @@
   "note": "Reported on 19 August 2026 as states that regulate their own electricity market. Akwa Ibom's change runs to 17 February 2027.",
   "contacts": "https://nerc.gov.ng/resources/sercs/",
   "contactsNote": "Contacts are from NERC's directory of state regulators, dated 14 July 2026, except Enugu's complaints email, which is from the regulator's own site."
- }
+ },
+ "sectors": [
+  {
+   "id": "loan",
+   "warnings": [
+    "These rules stop harassment and hidden charges. They do not cancel a loan you owe."
+   ],
+   "regulator": {
+    "name": "Federal Competition and Consumer Protection Commission (FCCPC)",
+    "phone": "0805 600 2020",
+    "email": "lenderstaskforce@fccpc.gov.ng",
+    "website": "https://complaints.fccpc.gov.ng",
+    "address": "23 Jimmy Carter Street, Asokoro, Abuja",
+    "source": {
+     "note": "Contacts are from the Commission's own website.",
+     "label": "its contact page",
+     "url": "https://fccpc.gov.ng/contact/"
+    }
+   },
+   "form": {
+    "label": "Which loan app or lender?",
+    "placeholder": "Name of the app"
+   },
+   "letter": {
+    "reference": "Loan reference"
+   }
+  },
+  {
+   "id": "shopping",
+   "warnings": [
+    "Keep your receipt, photos and messages with the seller."
+   ],
+   "regulator": {
+    "name": "Federal Competition and Consumer Protection Commission (FCCPC)",
+    "phone": "0805 600 2020",
+    "email": "contact@fccpc.gov.ng",
+    "website": "https://complaints.fccpc.gov.ng",
+    "address": "23 Jimmy Carter Street, Asokoro, Abuja",
+    "source": {
+     "note": "Contacts are from the Commission's own website.",
+     "label": "its contact page",
+     "url": "https://fccpc.gov.ng/contact/"
+    }
+   },
+   "form": {
+    "label": "Which shop or seller?",
+    "placeholder": "Shop, seller or company"
+   },
+   "letter": {
+    "reference": "Order or receipt number"
+   }
+  },
+  {
+   "id": "police",
+   "warnings": [
+    "If officers are with you now, stay calm and do not argue or resist. Call a lawyer or your family as soon as you can, and use this page to complain afterwards.",
+    "Report only what you know is true. Section 134 of the Police Act says a person who knowingly gives false information against an officer can be tried."
+   ],
+   "regulator": {
+    "name": "Police Complaints Response Unit",
+    "phone": "0805 700 0001",
+    "email": "cru@npf.gov.ng",
+    "address": "SMS and WhatsApp: 0805 700 0003. Give the date, time and place.",
+    "source": {
+     "note": "The unit posted these numbers in April 2026. The email is from a United Nations page about the unit. We could not open the police website to check them there.",
+     "label": "the United Nations page",
+     "url": "https://www.unodc.org/conig/en/stories/experienced-police-misconduct-and-no-justice-served-not-anymore-with-the-nigeria-police-complaint-response-unit-cru.html"
+    }
+   },
+   "form": {
+    "label": "Which police station or command?",
+    "placeholder": "Station, town and state"
+   },
+   "letter": {
+    "to": "The Officer in Charge, Police Complaints Response Unit",
+    "about": "Police station or command",
+    "ask": "Please investigate this, and send me a complaint number and your written findings.",
+    "reference": "Time and place it happened"
+   }
+  }
+ ]
 }

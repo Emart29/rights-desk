@@ -5,21 +5,24 @@
       "name": "rights_desk",
       "front_man": "front_desk",
       "hocon": "./rights_desk.network.json",
-      "description": "Exact official rules, time limits and complaint letters for bank, electricity and phone network problems in Nigeria.",
+      "description": "Exact official rules, time limits and complaint letters for bank, electricity, phone network, loan app, shopping and police problems in Nigeria.",
       "tags": [
         "nigeria",
         "consumer-rights",
         "complaints",
         "banking",
         "electricity",
-        "telecom"
+        "telecom",
+        "loan-apps",
+        "shopping",
+        "police"
       ],
       "sample_queries": [
         "My transfer failed 4 days ago and the money has not come back. What does the rule say?",
         "NEPA cut my light without any notice. I live in Kaduna.",
-        "MTN chop my airtime. Wetin I fit do?",
-        "Write a complaint to my bank about a failed POS payment on 20 December 2026.",
-        "Does the CBN rule say \"refunds must be made within 10 minutes\"?"
+        "Loan app dey message all my contacts. Wetin I fit do?",
+        "I bought a phone last week and it is faulty. The seller says no refund.",
+        "Police arrested my brother over money he owes. Can they?"
       ]
     }
   ],

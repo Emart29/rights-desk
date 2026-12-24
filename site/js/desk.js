@@ -23,6 +23,7 @@ export class Desk {
   constructor(book) {
     this.book = book;
     this.said = new Set(); // Warnings given so far, so the quote check knows them as ours.
+    this.sectors = new Map((book.sectors || []).map((s) => [s.id, s]));
     this.docs = new Map(book.documents.map((d) => [d.id, d]));
     this.rules = new Map(book.rules.map((r) => [r.id, r]));
   }
@@ -60,7 +61,9 @@ export class Desk {
     if (!file.ok) return file;
     const rename = ({ plain, quote, id, link, ...rest }) => ({ exactRuleWords: quote, ourSummaryNotAQuote: plain, ...rest });
     const { rights, nextSteps, warnings, ...rest } = file;
-    return { ...rest, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
+    // A limit that rests on a condition must never reach a model as plainly "passed".
+    const deadlines = file.deadlines.map((d) => (d.onlyIf && d.due ? { ...d, status: `${d.status}, but only if ${d.onlyIf}` } : d));
+    return { ...rest, deadlines, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
   }
 
   /** The entry for a state that regulates its own electricity, or undefined. */
@@ -72,7 +75,7 @@ export class Desk {
   /** Add a rule's time limit to a date. Weekends are skipped for working days; holidays are not known. */
   static due(startIso, limit) {
     let d = parse(startIso);
-    if (limit.unit === "month") {
+    if (limit.unit.startsWith("month")) {
       const day = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + limit.amount);
       d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
       return show(d);
@@ -104,6 +107,12 @@ export class Desk {
     const deadlines = [];
     for (const id of [...rights, ...next]) {
       const rule = this.rules.get(id);
+      if (rule.window) { // Time the visitor has to act, not time the company has.
+        const base = { rule: id, limit: `${rule.window.amount} ${rule.window.unit}`, countedFrom: rule.window.start, kind: "last day for the visitor to use this right" };
+        const until = dates[rule.window.start] && Desk.due(dates[rule.window.start], rule.window);
+        deadlines.push(until ? { ...base, until, status: today <= until ? "still open" : "closed" } : { ...base, status: "date needed" });
+        continue;
+      }
       if (rule.opens) {
         const base = { rule: id, limit: `${rule.opens.amount} ${rule.opens.unit}`, countedFrom: rule.opens.start, kind: "earliest date to go to the regulator" };
         const from = complaintDate && Desk.due(complaintDate, rule.opens);
@@ -113,7 +122,7 @@ export class Desk {
       if (!rule.deadline) continue;
       const start = dates[rule.deadline.start];
       const base = { rule: id, limit: `${rule.deadline.amount} ${rule.deadline.unit}`, countedFrom: rule.deadline.start,
-        ...(rule.deadline.start === "request" ? { onlyIf: "you had paid or agreed a payment plan, and asked for reconnection on the day you complained" } : {}) };
+        ...(rule.deadline.onlyIf ? { onlyIf: rule.deadline.onlyIf } : rule.deadline.start === "request" ? { onlyIf: "you had paid or agreed a payment plan, and asked for reconnection on the day you complained" } : {}) };
       if (!start) { deadlines.push({ ...base, status: "date needed" }); continue; }
       const due = Desk.due(start, rule.deadline);
       const late = Math.round((parse(today) - parse(due)) / DAY);
@@ -126,14 +135,16 @@ export class Desk {
       else if (!state.trim()) warnings.push("Ask which state the visitor lives in. Some states now have their own electricity regulator.");
       else warnings.push("This state is not on our list of states with their own electricity regulator. The list was reported in August 2026 and may have grown.");
     }
+    const sector = this.sectors.get(problem.sector);
+    warnings.push(...(sector?.warnings || []));
     if (problem.gap) warnings.push(problem.gap);
     if (deadlines.some((d) => d.limit.includes("working days"))) warnings.push(Desk.HOLIDAYS);
     for (const w of warnings) this.said.add(w);
     return {
-      ok: true, today, problem: { id: problem.id, title: problem.title, sector: problem.sector },
+      ok: true, today, problem: { id: problem.id, title: problem.title, sector: problem.sector, ...(problem.when ? { when: problem.when } : {}) },
       state: state.trim(), incidentDate, complaintDate,
       rights: rights.map((id) => this.receipt(id)), nextSteps: next.map((id) => this.receipt(id)),
-      ...(own ? { regulator: own.regulator } : {}),
+      ...(own || sector?.regulator ? { regulator: own?.regulator || sector.regulator } : {}),
       deadlines, warnings, rulesCheckedOn: this.book.checked,
     };
   }
@@ -144,22 +155,30 @@ export class Desk {
     const line = (r) => `- "${r.quote}"\n  (${r.issuer}, ${r.document}, ${r.date}, ${r.where})`;
     const late = file.deadlines.filter((d) => d.status === "passed" && !d.onlyIf)
       .map((d) => `The ${d.limit} allowed by the rule at ${this.rules.get(d.rule).clause} ended on ${Desk.nice(d.due)}.`);
-    const national = file.regulator && !this.state(file.state).rules;
+    const national = file.problem.sector === "electricity" && file.regulator && !this.state(file.state).rules;
+    const own = this.sectors.get(file.problem.sector)?.letter || {};
     const out = [
-      `Date: ${Desk.nice(file.today)}`, `To: Customer Complaints, ${company.trim() || "[company name]"}`,
+      `Date: ${Desk.nice(file.today)}`, `To: ${own.to || `Customer Complaints, ${company.trim() || "[company name]"}`}`,
+      ...(own.about ? [`${own.about}: ${company.trim() || "[add it]"}`] : []),
       `Subject: Complaint - ${file.problem.title}`, "", "Dear Sir or Madam,", "",
       `I am making a formal complaint: ${file.problem.title}.`,
     ];
-    if (file.incidentDate) out.push(`It happened on ${Desk.nice(file.incidentDate)}.`);
+    if (file.incidentDate) out.push(`${file.problem.when === "received" ? "I received it" : "It happened"} on ${Desk.nice(file.incidentDate)}.`);
     if (file.complaintDate) out.push(`I first complained on ${Desk.nice(file.complaintDate)}.`);
     if (details.trim()) out.push("", details.trim());
     if (national) out.push("", "If my state's electricity regulator has replaced these national rules, please tell me which rule you are applying.");
     out.push("", "The rules say:", ...file.rights.map(line));
     if (late.length) out.push("", ...late);
-    out.push("", "Please correct this and send me your written answer with a complaint number.",
-      ...(file.regulator ? [`If it is not settled in the time allowed, I will take it to the ${file.regulator.name}.`] : []),
-      "", "Name: [your name]", "Phone: [your phone number]", "Account or meter number: [add it yourself before you send this]");
+    out.push("", own.ask || "Please correct this and send me your written answer with a complaint number.",
+      ...(file.regulator && !own.to ? [`If it is not settled in the time allowed, I will take it to the ${file.regulator.name}.`] : []),
+      "", "Name: [your name]", "Phone: [your phone number]", `${own.reference || "Account or meter number"}: [add it yourself before you send this]`);
     return out.join("\n");
+  }
+
+  /** True for the name of a problem, which an agent may put in quotation marks. */
+  isTitle(text) {
+    const wanted = tidy(text).replace(/\.$/, "");
+    return this.book.problems.some((p) => tidy(p.title).includes(wanted));
   }
 
   /** The desk's own warnings, which an agent may repeat. Our plain summaries are left out on purpose: in quotation marks they would look like the rule itself. */
@@ -171,7 +190,7 @@ export class Desk {
 
   /** Say whether a piece of text is word for word in the rulebook, and where. */
   checkQuote(text) {
-    const wanted = tidy(text).toLowerCase().replace(/^["']+|["']+$/g, ""); // Capital letters may differ, words may not.
+    const wanted = tidy(text).toLowerCase().replace(/^["'\\\s]+|["'\\\s.,;:]+$/g, ""); // Capital letters may differ, words may not.
     if (wanted.length < 12) return { ok: false, reason: "Give at least 12 characters of the quote." };
     const pieces = wanted.split(/\s*(?:…|\.\.\.)\s*/).filter(Boolean);
     const found = [];

@@ -7,7 +7,15 @@ import hashlib, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Letters the text recognition misread in the scanned electricity rules. Checked by eye on the page.
-OCR_FIXES = [(r"\bshail\b", "shall"), (r"\bbilis\b", "bills"), (r"\bbillto\b", "bill to"), (r"\|", " "), (r"410,000", "N10,000")]
+OCR_FIXES = [(r"\bshail\b", "shall"), (r"\bbilis\b", "bills"), (r"\bbillto\b", "bill to"), (r"\|", " "), (r"410,000", "N10,000"),
+             # The consumer Act and the Police Act, also checked by eye on the page.
+             (r"any goods to a Consumer\.\s+ihe Consumer may retum the goods \(o the", "any goods to a consumer, the consumer may return the goods to the"),
+             (r"\bconsutner\b", "consumer"), (r"\bpriee\b", "price"), (r"\bgouds\b", "goods"), (r"subsection \(\) \)", "subsection (1)"), (r"supplied\. having", "supplied, having"),
+             (r"\bshall aot\b", "shall not"), (r"for these goods or services", "for those goods or services"), (r"or-order\b", "or order"), (r"\bitexceeds\b", "it exceeds"),
+             (r"\bAsupplier\b", "A supplier"), (r"a booking\. reservation", "a booking, reservation"), (r"consumer is\. unable", "consumer is unable"), (r"\btefm\b", "term"), (r"\binat\b", "in at"),
+             (r"\bitavailable\b", "it available"), (r"\bdonot\b", "do not"), (r"\bacomplaint\b", "a complaint"), (r"\bresolye\b", "resolve"), (r"jurisdiction ta seek", "jurisdiction to seek"),
+             (r"collection\. of\. payment", "collection of, payment"), (r"services\. by a", "services by a"), (r"\bs all inform\b", "shall inform"), (r"\bFor\.any\b", "For any"),
+             (r"Right to fair (?=124)", ""), (r"dealings\. (?=use)", ""), (r"has[.-]rejected", "has rejected"), (r"endorsing of", "endorsing or")]
 
 
 def tidy(text):
@@ -20,7 +28,7 @@ def page_texts(doc, page):
     if doc.get("web"):  # A saved copy of the regulator's web page, as text. It has no page numbers.
         return [tidy((ROOT / "sources" / doc["file"]).read_text())]
     if doc.get("scanned"):
-        text = (ROOT / "sources" / doc["ocr"] / f"p{page:02d}.txt").read_text()
+        text = tidy((ROOT / "sources" / doc["ocr"] / f"p{page:02d}.txt").read_text())
         for bad, good in OCR_FIXES:
             text = re.sub(bad, good, text)
         return [tidy(text)]
@@ -44,6 +52,8 @@ def problems(book):
             found.append(f"{r['id']}: used twice")
         seen.add(r["id"])
         pages = page_texts(docs[r["doc"]], r.get("page"))
+        if r.get("endPage"):  # A sentence that runs on to the next page is quoted in two parts.
+            pages += page_texts(docs[r["doc"]], r["endPage"])
         for part in r["quote"]:
             if not any(tidy(part) in p for p in pages):
                 found.append(f"{r['id']}: not on page {r.get('page', '-')} of {r['doc']}: {part[:90]}")

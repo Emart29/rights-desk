@@ -38,3 +38,4 @@ details.rule{border-bottom:1px solid var(--line)}details.rule>summary{cursor:poi
 .jump{margin:0 0 4px;width:100%}#agent-app h3{font-family:inherit}#agent-app button{font-size:.95rem}#documents a{display:block;font-weight:700}
 @media(min-width:861px){.jump{width:auto}}
 #agent-app.ns-composed-app [data-ns-slot=chat]>.ns-chat{height:auto;min-height:0}#agent-app .ns-devtoggle{font-size:.85rem;min-height:40px;padding:6px 10px}
+.own-words{display:block}.bad-quote+.own-words{margin-top:8px}

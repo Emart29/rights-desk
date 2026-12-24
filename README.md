@@ -1,6 +1,6 @@
 # Rights Desk Nigeria
 
-Finds the exact official rule for a bank, electricity or phone network problem in Nigeria, works out the time limit, and writes the complaint.
+Finds the exact official rule for a bank, electricity, phone network, loan app, shopping or police problem in Nigeria, works out the time limit, and writes the complaint.
 
 - `site/` is the website. It is static and runs in the browser.
 - `data/rules.src.json` holds the rules. `tools/build_rulebook.py` checks each quote against the official file in `sources/` and stops if one does not match.
@@ -14,6 +14,12 @@ Run the tests (needs `pdftotext`):
     node --test tests/desk.test.mjs
 
 `site/runtime/`, `site/chat-follow.js` and `site/bridge/action-bridge.html` come from cognizant-ai-labs/agentic-web. See `site/runtime/LICENSE.txt`.
+
+## Where the laws come from
+
+Loan app and shopping rules are quoted from the FCCPC's own files. We found no copy of the Police Act 2020 on a government site, so the desk uses PLAC's copy, and its Constitution comes from the Constitute Project. The quoted words of each were compared with a second copy. For the two scanned Acts, `sources/` holds only the quoted pages, and `rules.src.json` records the fingerprint of the full file.
+
+The police rules say what the law requires. The desk never tells a visitor to confront an officer.
 
 ## Electricity rules by state
 
