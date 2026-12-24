@@ -6,40 +6,54 @@
 <title>Rights Desk Nigeria</title>
 <meta name="description" content="Find the exact official rule for a bank, electricity or phone network problem in Nigeria, see the time limit, and write your complaint.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffc20e">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="js/page.js"></script>
 <script type="module" src="site.js"></script>
 </head>
 <body>
-<header class="top"><a class="brand" href="./">Rights Desk Nigeria</a><nav aria-label="Main"><a href="#case-form">Open a case</a><a href="#assistant">Ask the agents</a><a href="#sources">Sources</a></nav></header>
+<header class="top"><div class="wrap"><a class="brand" href="./">Rights Desk Nigeria</a><nav aria-label="Main"><a href="#desk">Open a case</a><a href="#assistant">Ask the agents</a><a href="#sources">Sources</a></nav></div></header>
 <main>
-<section class="intro"><h1>They owe you an answer. Here is the rule that says so.</h1>
-<p>Pick your problem. You get the official rule word for word, the page it is on, the time limit, and a complaint you can send.</p></section>
-<div class="desk">
+<section class="intro"><div class="wrap">
+<div class="say"><h1>Debited, cut&nbsp;off or ignored? Quote them the rule.</h1>
+<p>Pick your problem. You get the official rule word for word, the date they should have fixed it, and a complaint ready to send.</p>
+<a class="go" href="#desk">Find my rule</a></div>
+<figure class="sheet"><div class="paper"><p class="from">Central Bank of Nigeria</p><p class="faint" aria-hidden="true"><i></i><i></i><i></i></p>
+<blockquote id="example-quote"><mark>Refunds on disputed/failed POS/Web transactions shall be treated within 48 hours.</mark></blockquote>
+<p class="faint" aria-hidden="true"><i></i><i></i></p><p class="stamp-big">48 hours</p></div>
+<figcaption>A real rule: electronic payment guidelines, clause 4.9(3), page 44</figcaption></figure>
+</div></section>
+<section id="desk" class="desk wrap" aria-label="The desk">
 <form id="case-form" aria-label="Open a case">
+<h2>What happened?</h2>
+<div id="sectors" class="sectors" role="group" aria-label="Who is it about?"></div>
 <div id="problems"></div>
-<div id="state-row" hidden><label for="state">Your state</label><input id="state" list="states" maxlength="40" autocomplete="address-level1"><datalist id="states"></datalist></div>
-<div class="dates"><div><label for="incident">Date it happened</label><input id="incident" type="date"></div><div><label for="complained">Date you complained, if you have</label><input id="complained" type="date"></div></div>
-<button type="submit">Open the case</button>
+<div id="more" hidden>
+<div id="state-row" hidden><label for="state">Your state</label><input id="state" list="states" maxlength="40" autocomplete="address-level1" placeholder="The rules depend on it"><datalist id="states"></datalist></div>
+<div class="dates"><div><label for="incident">Date it happened</label><input id="incident" type="date"></div><div><label for="complained">Date you complained <span>(if you have)</span></label><input id="complained" type="date"></div></div>
+<button type="submit">Show me the rule</button></div>
 <noscript><p>Please turn on JavaScript to use the desk.</p></noscript>
 </form>
 <div class="file">
+<div id="empty" class="empty"><p><strong>Your case opens here.</strong></p><ol><li>The rule, copied word for word, with its page</li><li>The dates that count, worked out for you</li><li>A complaint letter you can copy</li></ol></div>
 <section id="case" tabindex="-1" aria-live="polite" hidden></section>
-<section id="letter-box" hidden><h3>Your complaint</h3>
-<label for="company">Who is it for?</label><input id="company" maxlength="80" placeholder="Name of the bank, electricity company or network">
+<section id="letter-box" hidden><h3>Write the complaint</h3>
+<label for="company">Who is it for?</label><input id="company" maxlength="80" placeholder="Bank, electricity company or network">
 <label for="details">What happened, in your own words</label><textarea id="details" rows="3" maxlength="600"></textarea>
 <p class="note">Do not type your PIN, BVN, password or card number here.</p>
-<button id="write" type="button">Write the complaint</button>
-<label for="letter">The letter</label><textarea id="letter" rows="16"></textarea>
-<button id="copy" type="button" class="quiet">Copy the letter</button> <span id="copied" role="status"></span></section>
+<button id="write" type="button">Write my letter</button>
+<div id="letter-out" hidden><label for="letter">Your letter. Change anything you like.</label><textarea id="letter" rows="18"></textarea>
+<button id="copy" type="button" class="quiet">Copy the letter</button> <span id="copied" role="status"></span></div></section>
 </div>
-</div>
-<section id="assistant" aria-labelledby="assistant-heading"><h2 id="assistant-heading">Ask the agents</h2>
+</section>
+<section id="assistant" aria-labelledby="assistant-heading"><div class="wrap"><div class="lead"><h2 id="assistant-heading">Ask the agents</h2>
 <p>Say what happened in English or Pidgin. The front desk passes it to the bank, electricity or phone network agent. After each reply, code checks every quote against the official text.</p>
 <p class="note">Your chat goes to the AI provider you choose. Leave out account numbers, PINs and your BVN.</p>
-<p id="assistant-status" role="status">Loading the agents…</p>
-<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-tools"><div data-ns-slot="agents"></div><details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details></div><div data-ns-slot="chat"></div></div></section>
-<section id="sources"><h2>Sources</h2><p>Every rule here comes from these official documents.</p><ul id="documents"></ul>
-<p class="note">This is an independent site. It is not run by any regulator, and it is not legal advice.</p></section>
+<div id="asks" class="asks" role="group" aria-label="Example questions"></div></div>
+<div class="panel"><p id="assistant-status" role="status">Loading the agents…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-tools"><div data-ns-slot="agents"></div><details class="assistant-settings"><summary>AI model settings</summary><div data-ns-slot="settings"></div></details></div><div data-ns-slot="chat"></div></div></div></div></section>
+<section id="sources"><div class="wrap"><h2>Sources</h2><p>Every rule here comes from these official documents.</p><ul id="documents"></ul>
+<p class="note">This is an independent site. It is not run by any regulator, and it is not legal advice.</p></div></section>
 </main>
 </body></html>

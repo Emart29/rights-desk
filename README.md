@@ -20,3 +20,5 @@ Run the tests (needs `pdftotext`):
 17 states are reported to regulate their own electricity. The desk shows Enugu, Kogi and Anambra visitors their state's own regulations, and Ogun visitors the regulator's official summary. Lagos and Niger have only drafts, so visitors there and in the other states get the national rules with a warning, plus the regulator's contacts where NERC's directory lists them.
 
 The Anambra regulation is a 28 MB scan. `sources/` holds the quoted pages only, and `rules.src.json` records the fingerprint of the full file.
+
+The Barlow typefaces in `site/fonts/` are under the SIL Open Font License (`site/fonts/OFL.txt`).

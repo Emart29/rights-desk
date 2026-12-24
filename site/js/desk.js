@@ -9,7 +9,15 @@ const parse = (iso) => {
 };
 const show = (d) => d.toISOString().slice(0, 10);
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 export class Desk {
+  /** A date as people write it, such as 22 December 2026. */
+  static nice(iso) {
+    const [y, m, d] = iso.split("-").map(Number);
+    return `${d} ${MONTHS[m - 1]} ${y}`;
+  }
+
   static HOLIDAYS = "Working days leave out weekends. We do not take out public holidays.";
 
   constructor(book) {
@@ -135,15 +143,15 @@ export class Desk {
     if (!file.ok) return "";
     const line = (r) => `- "${r.quote}"\n  (${r.issuer}, ${r.document}, ${r.date}, ${r.where})`;
     const late = file.deadlines.filter((d) => d.status === "passed" && !d.onlyIf)
-      .map((d) => `The ${d.limit} allowed by the rule at ${this.rules.get(d.rule).clause} ended on ${d.due}.`);
+      .map((d) => `The ${d.limit} allowed by the rule at ${this.rules.get(d.rule).clause} ended on ${Desk.nice(d.due)}.`);
     const national = file.regulator && !this.state(file.state).rules;
     const out = [
-      `Date: ${file.today}`, `To: Customer Complaints, ${company.trim() || "[company name]"}`,
+      `Date: ${Desk.nice(file.today)}`, `To: Customer Complaints, ${company.trim() || "[company name]"}`,
       `Subject: Complaint - ${file.problem.title}`, "", "Dear Sir or Madam,", "",
       `I am making a formal complaint: ${file.problem.title}.`,
     ];
-    if (file.incidentDate) out.push(`It happened on ${file.incidentDate}.`);
-    if (file.complaintDate) out.push(`I first complained on ${file.complaintDate}.`);
+    if (file.incidentDate) out.push(`It happened on ${Desk.nice(file.incidentDate)}.`);
+    if (file.complaintDate) out.push(`I first complained on ${Desk.nice(file.complaintDate)}.`);
     if (details.trim()) out.push("", details.trim());
     if (national) out.push("", "If my state's electricity regulator has replaced these national rules, please tell me which rule you are applying.");
     out.push("", "The rules say:", ...file.rights.map(line));
