@@ -82,7 +82,7 @@ export class Desk {
     const { rights, nextSteps, warnings, ...rest } = file;
     // A limit that rests on a condition must never reach a model as plainly "passed".
     const deadlines = file.deadlines.map((d) => (d.onlyIf && d.due ? { ...d, status: `${d.status}, but only if ${d.onlyIf}` } : d));
-    return { ...rest, deadlines, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
+    return { mainAnswer: rights[0]?.plain, ...rest, deadlines, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
   }
 
   /** The entry for a state that regulates its own electricity, or undefined. */
