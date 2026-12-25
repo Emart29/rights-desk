@@ -44,6 +44,25 @@ export class Desk {
       .map(({ id, sector: s, title, ask }) => ({ id, sector: s, title, needs: ask }));
   }
 
+  /** The one problem whose title shares most words with some text, or undefined when none is clearly closest. */
+  closest(text) {
+    const common = new Set(["the", "and", "but", "for", "was", "has", "not", "they", "them", "than", "that", "this", "what", "with", "over", "more", "some", "someone", "gave", "cost", "told", "ask", "asking", "did", "want", "know", "own", "are", "nothing", "bought", "things", "thing", "one"]);
+    const words = (s) => new Set((tidy(s).toLowerCase().match(/[a-z]{3,}/g) || []).filter((w) => !common.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, "").slice(0, 5)).filter((w) => w.length > 1));
+    const said = words(text);
+    const scored = this.book.problems.map((p) => {
+      const title = [...words(p.title)], hits = title.filter((w) => said.has(w)).length;
+      return { p, hits, share: hits / title.length };
+    }).filter((s) => s.hits >= 2 && s.share >= 0.5).sort((a, b) => b.hits - a.hits || b.share - a.share);
+    const [first, second] = scored;
+    return first && (!second || first.hits > second.hits || first.share > second.share) ? { ...first.p, strong: first.hits >= 3 } : undefined;
+  }
+
+  /** A problem id as a model may misspell it, such as "transfer-2". */
+  problemId(id) {
+    const wanted = String(id || "").toLowerCase().trim(), ids = this.book.problems.map((p) => p.id);
+    return ids.includes(wanted) ? wanted : ids.find((i) => wanted.startsWith(`${i}-`)) || "";
+  }
+
   receipt(id) {
     const rule = this.rules.get(id);
     if (!rule) return null;
@@ -165,7 +184,7 @@ export class Desk {
     ];
     if (file.incidentDate) out.push(`${file.problem.when === "received" ? "I received it" : "It happened"} on ${Desk.nice(file.incidentDate)}.`);
     if (file.complaintDate) out.push(`I first complained on ${Desk.nice(file.complaintDate)}.`);
-    if (details.trim()) out.push("", details.trim());
+    if (details.trim()) out.push("", details.trim().replace(/\b\d{4}-\d{2}-\d{2}\b/g, (d) => (parse(d) ? Desk.nice(d) : d)));
     if (national) out.push("", "If my state's electricity regulator has replaced these national rules, please tell me which rule you are applying.");
     out.push("", "The rules say:", ...file.rights.map(line));
     if (late.length) out.push("", ...late);

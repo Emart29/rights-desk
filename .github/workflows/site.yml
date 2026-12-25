@@ -20,7 +20,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils && pip install -q pytest
       - run: python3 tools/build_rulebook.py && git diff --exit-code site/data
       - run: python3 -m pytest -q tests
-      - run: node --test tests/desk.test.mjs
+      - run: node --test tests/desk.test.mjs tests/words.test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

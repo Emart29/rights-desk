@@ -11,7 +11,7 @@ Run the tests (needs `pdftotext`):
 
     python3 tools/build_rulebook.py
     python3 -m pytest -q tests
-    node --test tests/desk.test.mjs
+    node --test tests/desk.test.mjs tests/words.test.mjs
 
 `site/runtime/`, `site/chat-follow.js` and `site/bridge/action-bridge.html` come from cognizant-ai-labs/agentic-web. See `site/runtime/LICENSE.txt`.
 

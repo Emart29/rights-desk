@@ -2059,7 +2059,7 @@
   {
    "id": "charges",
    "sector": "bank",
-   "title": "My bank took charges I do not recognise",
+   "title": "My bank debited me twice or took charges I do not recognise",
    "rules": [
     "bank-refund",
     "bank-charges-time"

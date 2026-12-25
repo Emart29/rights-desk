@@ -82,7 +82,7 @@ export class Page {
 
   /** Open a case on the page. The form and the agents both come through here. */
   open(input) {
-    const file = this.desk.buildCase(input);
+    const file = this.desk.buildCase({ ...input, problemId: this.desk.problemId(input.problemId) });
     if (!file.ok && this.file) return file; // Keep the open case when a later request is refused.
     $("empty").hidden = true;
     const box = $("case"); box.replaceChildren(); box.hidden = false;
