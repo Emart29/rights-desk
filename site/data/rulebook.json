@@ -163,7 +163,8 @@
     "amount": 24,
     "unit": "hours",
     "start": "incident"
-   }
+   },
+   "who": "the bank or payment company, not the visitor"
   },
   {
    "id": "atm-other-bank",
@@ -178,7 +179,8 @@
     "amount": 48,
     "unit": "hours",
     "start": "incident"
-   }
+   },
+   "who": "the bank or payment company, not the visitor"
   },
   {
    "id": "pos-web",
@@ -193,7 +195,8 @@
     "amount": 48,
     "unit": "hours",
     "start": "incident"
-   }
+   },
+   "who": "the bank or payment company, not the visitor"
   },
   {
    "id": "transfer-returned",
@@ -203,7 +206,8 @@
    "plain": "If the other bank returns a failed transfer, your bank should refund you within 10 minutes.",
    "quote": [
     "Refund into customer’s account full proceeds of failed transactions returned by the Receiving Entity within 10minutes;"
-   ]
+   ],
+   "who": "the bank, not the visitor"
   },
   {
    "id": "transfer-pending",
@@ -213,7 +217,8 @@
    "plain": "If the other bank cannot credit the money straight away, it has no more than 24 hours after the problem is fixed.",
    "quote": [
     "pending credits will be applied as soon as the issue is resolved but not exceeding 24 hours;"
-   ]
+   ],
+   "who": "the bank, not the visitor"
   },
   {
    "id": "transfer-dispute",
@@ -228,7 +233,8 @@
     "amount": 3,
     "unit": "working days",
     "start": "complaint"
-   }
+   },
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-ack",
@@ -243,7 +249,8 @@
     "amount": 24,
     "unit": "hours",
     "start": "complaint"
-   }
+   },
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-refund",
@@ -253,7 +260,8 @@
    "plain": "The bank must refund wrong charges and unauthorised debits, with interest.",
    "quote": [
     "Refund identified excess charges, non-payment or under-payment of interest on deposits, unauthorized debits, etc. along with interest"
-   ]
+   ],
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-fraud-time",
@@ -268,7 +276,8 @@
     "amount": 3,
     "unit": "working days",
     "start": "complaint"
-   }
+   },
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-charges-time",
@@ -283,7 +292,8 @@
     "amount": 30,
     "unit": "working days",
     "start": "complaint"
-   }
+   },
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-app-time",
@@ -298,7 +308,8 @@
     "amount": 3,
     "unit": "working days",
     "start": "complaint"
-   }
+   },
+   "who": "the bank, not the visitor"
   },
   {
    "id": "bank-second-review",
@@ -320,7 +331,8 @@
     "If the complainant has exhausted the Institution’s Internal Dispute Resolution (IDR) process.",
     "If an Institution fails to acknowledge the complaint within 3 days.",
     "Within 90 days from the date of the receipt of a decision from an Institution."
-   ]
+   ],
+   "who": "the visitor may do this"
   },
   {
    "id": "bank-penalty",
@@ -330,7 +342,8 @@
    "plain": "A bank that misses the deadline can be fined N500,000 per complaint per week.",
    "quote": [
     "A penalty of N500,000.00 per complaint per week while the infraction subsists."
-   ]
+   ],
+   "who": "the Central Bank can fine the bank; the visitor does nothing"
   },
   {
    "id": "light-notice",
@@ -546,7 +559,8 @@
     "amount": 24,
     "unit": "hours",
     "start": "complaint"
-   }
+   },
+   "who": "the network, not the visitor"
   },
   {
    "id": "tel-recharge",
@@ -562,7 +576,8 @@
     "amount": 24,
     "unit": "hours",
     "start": "complaint"
-   }
+   },
+   "who": "the network, not the visitor"
   },
   {
    "id": "tel-second-level",
@@ -572,7 +587,8 @@
    "plain": "If the network does not fix it, take it to the NCC.",
    "quote": [
     "This refers to unresolved escalated complaints received by the NCC through its various escalation channels."
-   ]
+   ],
+   "who": "the visitor may do this"
   },
   {
    "id": "tel-escalate",
@@ -582,7 +598,8 @@
    "plain": "If you are not satisfied, the network must tell you about your right to go to the NCC.",
    "quote": [
     "the operator must inform the customer of their right to escalate to the NCC"
-   ]
+   ],
+   "who": "the network, not the visitor"
   },
   {
    "id": "enugu-light-notice",
@@ -2834,5 +2851,15 @@
     "reference": "Time and place it happened"
    }
   }
- ]
+ ],
+ "steps": {
+  "bank": {
+   "first": "Complain to your bank and ask for a complaint number. The bank must give you one within 24 hours.",
+   "after": "Ask your bank for its answer, and give your complaint number. You can go to the Central Bank once the bank's own process ends, or if the bank did not acknowledge your complaint within 3 days."
+  },
+  "telecom": {
+   "first": "Complain to your network and keep the date and any complaint number.",
+   "after": "Ask your network for its answer. If it does not fix the problem, take it to the NCC."
+  }
+ }
 }

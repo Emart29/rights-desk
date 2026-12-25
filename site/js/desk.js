@@ -71,7 +71,7 @@ export class Desk {
       id, plain: rule.plain, quote: rule.quote.join(" … "), clause: rule.clause, page: rule.page,
       document: doc.title, issuer: doc.issuer, date: doc.date, link: rule.page ? `${doc.url}#page=${rule.page}` : doc.url,
       where: rule.page ? `${rule.clause}, page ${rule.page}` : `"${rule.clause}" section`,
-      ...(doc.note ? { note: doc.note } : {}),
+      ...(rule.who ? { whoMustAct: rule.who } : {}), ...(doc.note ? { note: doc.note } : {}),
     };
   }
 
@@ -164,6 +164,7 @@ export class Desk {
       state: state.trim(), incidentDate, complaintDate,
       rights: rights.map((id) => this.receipt(id)), nextSteps: next.map((id) => this.receipt(id)),
       ...(own || sector?.regulator ? { regulator: own?.regulator || sector.regulator } : {}),
+      ...(this.book.steps?.[problem.sector] ? { visitorNextStep: this.book.steps[problem.sector][complaintDate ? "after" : "first"] } : {}),
       deadlines, warnings, rulesCheckedOn: this.book.checked,
     };
   }

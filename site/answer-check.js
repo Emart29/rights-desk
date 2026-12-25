@@ -14,7 +14,11 @@ export class AnswerCheck {
     const covered = (w) => { const need = [...new Set(AnswerCheck.words(w))]; return need.filter((x) => said.has(x)).length >= need.length * 0.5; };
     const r = file.regulator, digits = (s) => String(s || "").replace(/\D/g, "");
     const given = r && ((r.phone && digits(text).includes(digits(r.phone))) || (r.email && text.toLowerCase().includes(r.email.toLowerCase())));
-    return { quote: hasTrueQuote ? null : file.rights[0], warnings: file.warnings.filter((w) => !covered(w)), contact: r && !given && (r.phone || r.email) ? r : null };
+    // Some rules are written as bare orders to the company. A model may pass them on as orders to the visitor.
+    const swapped = file.visitorNextStep && /\b(you (must|need to|should|have to|will need to)|please)\b[^.]{0,60}\b(acknowledge (the|your|this|a)|generate (a|the|your))\b/i.test(text);
+    const company = file.problem.sector === "telecom" ? "network" : "bank";
+    return { correction: swapped ? `Correction: the ${company} must acknowledge your complaint and give you the number. You do not have to do that.` : "",
+      step: file.visitorNextStep && (swapped || !hasTrueQuote) ? file.visitorNextStep : "", quote: hasTrueQuote ? null : file.rights[0], warnings: file.warnings.filter((w) => !covered(w)), contact: r && !given && (r.phone || r.email) ? r : null };
   }
   static words(s) { return (s.toLowerCase().match(/[a-z]{5,}/g) || []).map((w) => w.slice(0, 6)); }
 
@@ -37,10 +41,12 @@ export class AnswerCheck {
       return box;
     }
     if (!file) return null;
-    const { quote, warnings, contact } = AnswerCheck.missing(text, file, hasTrueQuote);
-    if (!quote && !warnings.length && !contact) return null;
+    const { correction, step, quote, warnings, contact } = AnswerCheck.missing(text, file, hasTrueQuote);
+    if (!correction && !step && !quote && !warnings.length && !contact) return null;
     const box = document.createElement("div"); box.className = "from-rulebook"; box.append(make("strong", "", "Added by this page from the rulebook"));
-    if (quote) { box.append(make("span", "rule-words", quote.quote)); const link = make("a", "", `${quote.document}, ${quote.where}`); Object.assign(link, { href: quote.link, target: "_blank", rel: "noopener" }); box.append(link); }
+    if (correction) box.append(make("p", "correction", correction));
+    if (quote) { box.append(make("p", "", quote.plain)); box.append(make("span", "rule-words", quote.quote)); const link = make("a", "", `${quote.document}, ${quote.where}`); Object.assign(link, { href: quote.link, target: "_blank", rel: "noopener" }); box.append(link); }
+    if (step) box.append(make("p", "", `Your next step: ${step}`));
     for (const w of warnings) box.append(make("p", "", w));
     if (contact) box.append(make("p", "", `${contact.name}: ${[contact.phone, contact.email].filter(Boolean).join(", ")}`));
     return box;

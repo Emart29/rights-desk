@@ -41,3 +41,4 @@ details.rule{border-bottom:1px solid var(--line)}details.rule>summary{cursor:poi
 .own-words{display:block}.bad-quote+.own-words{margin-top:8px}
 .from-rulebook{overflow-wrap:anywhere;margin:10px 0 0;padding:10px 12px;border-left:4px solid #15140f;background:#fff8d6;border-radius:6px;font-size:.95rem;white-space:normal}.from-rulebook>*{display:block;margin:0 0 6px}.from-rulebook>:last-child{margin:0}.from-rulebook .rule-words::before{content:"\201C"}.from-rulebook .rule-words::after{content:"\201D"}.from-rulebook a{color:inherit}
 .from-rulebook button{font:inherit;font-weight:700;text-align:left;min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:#15140f;color:#fff;cursor:pointer}
+.from-rulebook .correction{font-weight:700;color:var(--late)}
