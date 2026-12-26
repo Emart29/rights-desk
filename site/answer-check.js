@@ -1,4 +1,5 @@
 import { Desk } from "./js/desk.js";
+import { VisitorWords } from "./visitor-words.js";
 // Adds, under a chat answer, whatever the model left out: the exact rule, a warning or the contact.
 // It compares the answer with the case the page opened in the same turn. The model has no say in it.
 export class AnswerCheck {
@@ -23,10 +24,17 @@ export class AnswerCheck {
   }
   /** Time limits the answer did not date. Small models often guess whether one has passed. */
   static limits(text, file) {
+    // With no date in the case, any last day in the answer is a guess: a small model once gave a visitor one.
+    if (file.deadlines.length && !file.incidentDate && !file.complaintDate && AnswerCheck.namesLastDay(text, file.today)) return ["Do not rely on the last date in this answer. Nobody can work it out yet, because the date is missing. Add it in the form on this page."];
     const plain = file.deadlines.filter((d) => !d.onlyIf && !d.kind), dated = plain.filter((d) => d.due);
     if (!dated.length) return plain.length && /\b(has|have|already) passed\b|\bpassed:|\bstill running\b/i.test(text) ? ["Nobody can say yet whether a time limit has passed, because the date is missing. Add it in the form on this page."] : [];
     const given = (d) => text.includes(d.due) || text.includes(Desk.nice(d.due).replace(/ \d{4}$/, ""));
     return dated.filter((d) => !given(d)).map((d) => `The ${d.limit} counted from ${d.countedFrom === "incident" ? "the day it happened" : "your complaint"} ${d.status === "passed" ? "ended on" : d.status === "ends today" ? "end today," : "end on"} ${Desk.nice(d.due)}.`);
+  }
+
+  /** Whether a sentence about a time limit also names a calendar date other than today. */
+  static namesLastDay(text, today) {
+    return text.split(/(?<=[.!?])\s+|\n+/).some((s) => /\b(last (day|date)|deadline|time limit|until|expires?|ends?|ended|passed|before|by)\b/i.test(s) && new VisitorWords([s.replace(/\b(today|tonight|yesterday|this (morning|afternoon|evening))\b/gi, "")], today).dates().exact.some((d) => d !== today));
   }
 
   static words(s) { return (s.toLowerCase().match(/[a-z]{5,}/g) || []).map((w) => w.slice(0, 6)); }

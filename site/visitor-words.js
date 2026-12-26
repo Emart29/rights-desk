@@ -67,7 +67,7 @@ export class VisitorWords {
   }
 
   /** The company as they named it, and what happened. If the model's account has a number they never typed, their own words are used. */
-  letterInput({ company = "", details = "" }) {
+  letterInput({ company = "", details = "" }, file = null) {
     if (!this.messages.length) return { company, details };
     const text = this.text.toLowerCase(), squash = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
     const words = company.toLowerCase().match(/[a-z0-9]{2,}/g) || [];
@@ -75,7 +75,11 @@ export class VisitorWords {
     const numbers = (s) => (s.replace(/(\d),(?=\d{3})/g, "$1").match(/\d+/g) || []).map(Number);
     const said = new Set([...numbers(this.text), ...this.dates().exact.flatMap((d) => d.split("-").map(Number))]);
     const invented = numbers(details).some((n) => !said.has(n)) || /[$€£]/.test(details) && !/[$€£]/.test(this.text);
-    return { company: known ? company : "", details: invented ? this.own() : details };
+    // A small model may paste the rule in as if the visitor had said it.
+    const runs = (t) => { const w = t.toLowerCase().match(/[a-z0-9']+/g) || []; return w.slice(5).map((_, i) => w.slice(i, i + 6).join(" ")); };
+    const rules = new Set((file ? [...file.rights, ...file.nextSteps] : []).flatMap((r) => [...runs(r.plain), ...runs(r.quote)])), typed = new Set(runs(this.text));
+    const pasted = runs(details).some((r) => rules.has(r) && !typed.has(r));
+    return { company: known ? company : "", details: invented || pasted ? this.own() : details };
   }
 
   /** Their own account: what they typed, less requests to us such as "Write the letter". */

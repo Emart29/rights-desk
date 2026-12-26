@@ -13,6 +13,8 @@ const openCase = (page, args) => {
   return file;
 };
 
+let written = null; // The last letter an agent wrote, so one request from the visitor gives one letter.
+
 export function registerActions(actions) {
   actions.register({ name: "list_problems", effect: "read", execute: async ({ sector }) => { AnswerCheck.note(null); return (await Page.ready).desk.problems(sector); },
     description: "List the problems this desk has official rules for, with the ids to use and what to ask the visitor.",
@@ -35,10 +37,16 @@ export function registerActions(actions) {
         const said = visitor.complained(), { state: s, incidentDate: i } = page.file;
         if (said && said !== page.file.complaintDate && !(i && said < i)) page.open({ problemId: page.file.problem.id, state: s, incidentDate: i, complaintDate: said });
       }
-      const input = visitor.letterInput(args);
-      return { problem: page.file.problem.title, ...page.write(input), ...(input.company ? {} : { companyLeftBlank: "The visitor has not named it. Ask them to add it." }) };
+      const input = visitor.letterInput(args, page.file);
+      // A small model once wrote the same letter twelve times and then told the visitor it could not help.
+      if (written && written.text === visitor.text && written.file === page.file && (written.company || !input.company)) {
+        return { ok: true, problem: page.file.problem.title, note: "The letter is already written. Do not call this again. Reply now that the letter is in the box on the page, nothing was sent, and the visitor adds their own name and account number." };
+      }
+      const result = page.write(input);
+      if (result.ok) written = { text: visitor.text, file: page.file, company: input.company };
+      return { problem: page.file.problem.title, ...result, ...(input.company ? {} : { companyLeftBlank: "The visitor has not named it. Ask them to add it." }) };
     },
-    description: "Write the complaint letter for the case that is open, into the letter box on the page. The visitor can edit it. Nothing is sent. If no case is open yet, give the problemId and dates and this opens it.",
+    description: "Write the complaint letter for the case that is open, into the letter box on the page. The visitor can edit it. Nothing is sent. If no case is open yet, give the problemId and dates and this opens it. For a field you were not told, send an empty string \"\".",
     inputSchema: object({ problemId: text("Only if no case is open: the id of the problem.", 40), incidentDate: text("YYYY-MM-DD, only if the visitor said.", 10), complaintDate: text("YYYY-MM-DD, only if they said.", 10), state: text("Only if they said.", 40),
       company: text("The bank, electricity company, network, lender or seller, if known. For the police: the station or command.", 80), details: text("One to three plain sentences of what the visitor said happened. No account numbers, card numbers, BVN, PIN or password.", 600) }) });
 }

@@ -22,3 +22,33 @@ test("a misspelt problem id is put right, an unknown one is not", () => { assert
 test("bank and network cases give the main answer, the next step and whose duty an unnamed order is", () => { for (const p of desk.book.problems.filter((x) => ["bank", "telecom"].includes(x.sector))) { const f = Desk.forAgents(desk.buildCase({ problemId: p.id }, T)); assert.equal(f.mainAnswer, f.rights[0].ourSummaryNotAQuote); assert.ok(f.visitorNextStep, p.id); for (const r of f.nextSteps) if (/^Generate a unique/.test(r.exactRuleWords)) assert.match(r.whoMustAct, /^the bank/); } });
 test("the bank's duty passed on as the visitor's is corrected, a right answer is not", () => { const f = desk.buildCase({ problemId: "pos-web", complaintDate: "2026-12-20" }, T); const say = (t) => AnswerCheck.missing(t, f, true).correction; assert.match(say("You need to acknowledge the complaint within 24 hours."), /the bank must acknowledge/); assert.match(say("You must generate a unique identification number."), /^Correction/); assert.match(say("Please generate a unique identification number and acknowledge your complaint."), /^Correction/);  assert.match(say("They must give you one. Generate a unique identification number and acknowledge complaints."), /^Correction/); for (const t of ["The bank must acknowledge your complaint within 24 hours.", "You should complain now. The bank must generate a number.", "If the bank does not acknowledge your complaint within 3 days, you can go to the Central Bank."]) assert.equal(say(t), "", t); assert.match(f.visitorNextStep, /Central Bank/); });
 test("a wrong or missing time limit is put right from the case", () => { const f = desk.buildCase({ problemId: "transfer", incidentDate: "2026-12-15", complaintDate: "2026-12-17" }, T); const l = AnswerCheck.limits("The 3 working days limit is still running.", f); assert.ok(l.some((x) => x === "The 3 working days counted from your complaint ended on 22 December 2026."), l.join("|")); assert.ok(!AnswerCheck.limits("It ended on 22 December.", f).some((x) => /22 December/.test(x))); const n = desk.buildCase({ problemId: "tel-deduction" }, T); assert.match(AnswerCheck.limits("Passed: 4 hours, still running: 24 hours", n)[0], /date is missing/); assert.deepEqual(AnswerCheck.limits("The network has 24 hours to fix it.", n), []); });
+
+test("a rule pasted in as the visitor's own story is replaced by what they typed", () => {
+  const file = desk.buildCase({ problemId: "atm-own" }, T);
+  const v = new VisitorWords(["The ATM of my bank debited me but did not give me cash. What is the rule?", "Write my complaint letter. The bank is Example Bank."], T);
+  const got = v.letterInput({ company: "Example Bank", details: "I paid money into my own account, but the money should come back at once, or within 24 hours if that fails." }, file).details;
+  assert.doesNotMatch(got, /come back at once/); assert.match(got, /debited me but did not give me cash/);
+  assert.equal(v.letterInput({ details: "The ATM debited me and gave no cash." }, file).details, "The ATM debited me and gave no cash.");
+});
+
+test("one request gives one letter, but a missing company can still be added", async () => {
+  const realFetch = globalThis.fetch; globalThis.fetch = () => new Promise(() => {}); // The page loads the rulebook itself; here we hand it one.
+  const { registerActions } = await import("../site/site-actions.js"); const { Page } = await import("../site/js/page.js");
+  const user = ["The ATM of my bank debited me but did not give me cash.", "Write the letter to Example Bank."];
+  globalThis.document = { querySelectorAll: () => user.map((textContent) => ({ textContent })) };
+  let writes = 0; const page = { desk, file: desk.buildCase({ problemId: "atm-own" }, T), write: () => { writes += 1; return { ok: true, letter: "Dear" }; } };
+  Page.ready = Promise.resolve(page);
+  const made = {}; registerActions({ register: (a) => { made[a.name] = a; } });
+  const write = (company) => made.write_complaint.execute({ company, details: "The ATM gave no cash." });
+  assert.ok((await write("")).companyLeftBlank); assert.equal((await write("Example Bank")).letter, "Dear"); assert.equal(writes, 2);
+  assert.match((await write("Example Bank")).note, /already written/); assert.match((await write("")).note, /already written/); assert.equal(writes, 2);
+  user.push("Write it again, shorter."); await write("Example Bank"); assert.equal(writes, 3);
+  delete globalThis.document; globalThis.fetch = realFetch;
+});
+
+test("a last date is marked as a guess when the visitor gave no date", () => {
+  const none = desk.buildCase({ problemId: "shop-faulty" }, T), known = desk.buildCase({ problemId: "shop-faulty", incidentDate: "2026-09-15" }, T);
+  for (const t of ["The last day for you to use this right is 15th December 2026.", "The deadline was 2026-12-15."]) assert.match(AnswerCheck.limits(t, none)[0], /Do not rely on the last date/);
+  assert.deepEqual(AnswerCheck.limits("The last day for you to use this right is 15 December 2026.", known).filter((l) => /rely/.test(l)), []);
+  for (const t of ["The seller must refund you within three months of delivery.", "The Act was gazetted 1 February 2019.", "The time limit is not known yet, because the date is missing. Keep your receipt, photos and messages."]) assert.deepEqual(AnswerCheck.limits(t, none), []);
+});
