@@ -40,3 +40,18 @@ test("new areas name where to complain", () => { for (const s of ["loan", "shopp
 test("a stray slash or full stop does not spoil a true quote, and a changed word still fails", () => { const q = QuoteGuard.quotes('"\\"A person shall not be arrested in place of a suspect.\\" page 18')[0]; assert.ok(desk.checkQuote(q).found); assert.ok(desk.checkQuote("a reasonable amount of money.").found); assert.ok(!desk.checkQuote("A person may be arrested in place of a suspect.").found); });
 test("agents never see a custody limit as simply passed", () => { const f = Desk.forAgents(open({ problemId: "police-instead", incidentDate: "2026-12-19" })); const d = f.deadlines.find((x) => x.rule === "police-court-day"); assert.match(d.status, /^passed, but only if the person was still being held/); });
 test("a short quote does not break the pairing of later ones", () => assert.deepEqual(QuoteGuard.quotes('No "Bail is free" here. The rule says: "A person shall not be arrested in place of a suspect." The end.'), ["A person shall not be arrested in place of a suspect."]));
+
+test("agents are told which date to ask for, not our own label", () => {
+  const all = desk.book.problems.flatMap((p) => Desk.forAgents(open({ problemId: p.id })).deadlines);
+  assert.ok(all.length > 5);
+  for (const d of all) assert.doesNotMatch(d.status, /date needed|undefined/);
+  assert.match(Desk.forAgents(open({ problemId: "atm-own" })).deadlines[0].status, /has not given the date .*Ask for it/);
+});
+
+test("words about the letter are not checked as a law, but a made-up law beside them is", () => {
+  assert.ok(Desk.aboutLetter("The letter is in the box on the page. Nothing was sent. Please add your own name and account number before you use it."));
+  assert.ok(Desk.aboutLetter("The letter is on the page."));
+  assert.ok(!Desk.aboutLetter("The letter is in the box on the page. The bank must pay you N50,000."));
+  assert.ok(!Desk.aboutLetter("Police Act section 200 allows us to hold a suspect for 14 days"));
+  assert.ok(!Desk.aboutLetter(""));
+});

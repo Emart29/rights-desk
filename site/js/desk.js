@@ -81,7 +81,10 @@ export class Desk {
     const rename = ({ plain, quote, id, link, ...rest }) => ({ exactRuleWords: quote, ourSummaryNotAQuote: plain, ...rest });
     const { rights, nextSteps, warnings, ...rest } = file;
     // A limit that rests on a condition must never reach a model as plainly "passed".
-    const deadlines = file.deadlines.map((d) => (d.onlyIf && d.due ? { ...d, status: `${d.status}, but only if ${d.onlyIf}` } : d));
+    // "date needed" is our own label: a model once told a visitor "the deadline is date needed".
+    const ask = { incident: "the date it happened", complaint: "the date they complained", request: "the date they asked" };
+    const deadlines = file.deadlines.map((d) => (d.status === "date needed" ? { ...d, status: `not known yet, because the visitor has not given ${ask[d.countedFrom] || "the date"}. Ask for it.` }
+      : d.onlyIf && d.due ? { ...d, status: `${d.status}, but only if ${d.onlyIf}` } : d));
     return { mainAnswer: rights[0]?.plain, ...rest, deadlines, mustTellVisitor: warnings, rights: rights.map(rename), nextSteps: nextSteps.map(rename) };
   }
 
@@ -206,6 +209,14 @@ export class Desk {
     const wanted = tidy(text).replace(/\.$/, "");
     const notes = [...this.said, Desk.HOLIDAYS, ...this.book.problems.flatMap((p) => [p.gap || "", p.title]), ...this.book.documents.map((d) => d.note || "")];
     return notes.some((note) => tidy(note).includes(wanted));
+  }
+
+  /** Whether every sentence only says that the letter is ready, unsent, or needs a name. It is no claim about a law, so it needs no check. */
+  static aboutLetter(text) {
+    const known = [/^(the|your) (complaint )?letter is (now )?(ready )?((in|on) the (letter )?(box|page)|(in|on) the (letter )?box on the page)$/, /^(it says )?nothing (is|was|has been) sent( yet)?$/,
+      /^(please )?(add|the visitor adds|you add) (your|their) own name( and account number)?( yourself)?( before you (send|use) it)?$/];
+    const parts = tidy(text).toLowerCase().split(/[.!;]\s*/).filter(Boolean);
+    return parts.length > 0 && parts.every((s) => known.some((k) => k.test(s.trim())));
   }
 
   /** Say whether a piece of text is word for word in the rulebook, and where. */

@@ -1,6 +1,7 @@
 // Reads each finished reply and checks the words in quotation marks against the rulebook.
 // It runs in code after the model, so a made-up quote is marked even if every agent missed it.
 import { AnswerCheck } from "./answer-check.js";
+import { Desk } from "./js/desk.js";
 
 export class QuoteGuard {
   static start(root, desk) {
@@ -21,7 +22,7 @@ export class QuoteGuard {
   static mark(message, desk) {
     const copy = message.cloneNode(true); copy.querySelectorAll(".quote-check,.from-rulebook").forEach((n) => n.remove());
     if (/^\s*⚠/.test(copy.textContent)) return; // The page's own error message, not an answer.
-    const quoted = QuoteGuard.quotes(copy.textContent);
+    const quoted = QuoteGuard.quotes(copy.textContent).filter((q) => !Desk.aboutLetter(q));
     const ours = [...new Set(quoted.filter((q) => desk.isOwnNote(q) && !desk.isTitle(q)))];
     const found = new Set(quoted.filter((q) => !desk.isOwnNote(q)));
     copy.querySelectorAll("blockquote").forEach((b) => { const t = b.textContent.trim().replace(/^[“"]|[”"]$/g, ""); if (t.length >= 20 && !QuoteGuard.quotes(b.textContent).length) found.add(t); });
