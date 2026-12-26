@@ -28,3 +28,7 @@ The police rules say what the law requires. The desk never tells a visitor to co
 The Anambra regulation is a 28 MB scan. `sources/` holds the quoted pages only, and `rules.src.json` records the fingerprint of the full file.
 
 The Barlow typefaces in `site/fonts/` are under the SIL Open Font License (`site/fonts/OFL.txt`).
+
+## Licence
+
+Our code is under the Apache License 2.0 (see `LICENSE`). Copyright 2026 Emmanuel Chinonso Nwanguma. The licence does not cover the official documents in `sources/` or the words quoted from them, which belong to their publishers, or the fonts, which have their own licence.
